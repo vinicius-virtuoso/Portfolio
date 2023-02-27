@@ -9,18 +9,17 @@ import React, { useState } from 'react'
 import { Logo } from '../Logo'
 import { List, X } from 'phosphor-react'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 
-export const Header = () => {
+interface HeaderProps {
+  links: {
+    path: string
+    name: string
+  }[]
+}
+
+export const Header = ({ links }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false)
-
-  const links = [
-    { path: '/', name: 'Inicio' },
-    { path: '/projects', name: 'Projetos' },
-    { path: '/skills', name: 'Habilidades' },
-    { path: '/about', name: 'Sobre' },
-    { path: '/contact', name: 'Contato' },
-  ]
 
   const container = {
     hidden: { opacity: 1 },
@@ -39,7 +38,6 @@ export const Header = () => {
       x: 0,
       opacity: 1,
     },
-    exit: {},
   }
 
   return (

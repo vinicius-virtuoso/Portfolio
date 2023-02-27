@@ -21,7 +21,7 @@ export const {
       gray100: '#e1e1e6',
 
       green600: '#006345',
-      green500: '#00875f',
+      green500: '#23B632',
       green300: '#00b37e',
     },
 
@@ -34,6 +34,10 @@ export const {
       '4xl': '4rem',
       '5xl': '5rem',
       '6xl': '6rem',
+    },
+
+    fonts: {
+      Inter: "'Inter', sans-serif",
     },
   },
   media: {

@@ -44,7 +44,7 @@ export const HamburgerContainer = styled('button', {
   },
 })
 
-export const Menu = styled('div', {
+export const Menu = styled('nav', {
   position: 'fixed',
   background: '$gray900-opacity',
   top: 0,
