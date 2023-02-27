@@ -14,6 +14,8 @@ export const {
     colors: {
       white: '#ffffff',
       gray900: '#121214',
+      'gray900-opacity': 'rgba(18, 18, 20, 0.5)',
+      'gray800-opacity': 'rgba(32, 32, 36, 0.5)',
       gray800: '#202024',
       gray300: '#c4c4cc',
       gray100: '#e1e1e6',
@@ -35,8 +37,9 @@ export const {
     },
   },
   media: {
-    bp1: '(max-width: 767px)',
-    bp2: '(max-width: 991px)',
-    bp3: '(max-width: 1024px)',
+    bp0: '(min-height: 500px)',
+    bp1: '(min-width: 670px)',
+    bp2: '(min-width: 991px)',
+    bp3: '(min-width: 1024px)',
   },
 })

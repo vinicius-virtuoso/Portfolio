@@ -1,7 +1,8 @@
 import type { AppProps } from 'next/app'
 
+import { ContainerProject, GlobaStyles } from '@/styles/global'
+import { Header } from '@/components/Header'
 import { Inter } from '@next/font/google'
-import { GlobaStyles } from '@/styles/global'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -9,8 +10,10 @@ GlobaStyles()
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <main className={inter.className}>
+    <ContainerProject className={inter.className}>
+      <Header />
+
       <Component {...pageProps} />
-    </main>
+    </ContainerProject>
   )
 }
