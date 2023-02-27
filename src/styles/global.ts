@@ -16,6 +16,7 @@ export const GlobaStyles = globalCss({
     backgroundImage: `url(bg-project.svg)`,
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
+    height: '100%',
   },
   'body, input,textarea,button': {
     fontFamily: '$Inter',
@@ -50,5 +51,20 @@ export const ContainerProject = styled(motion.main, {
     margin: '0 auto',
     paddingTop: '2rem',
     paddingBottom: '2rem',
+  },
+})
+
+export const WarperSections = styled('div', {
+  width: '100%',
+  height: '100%',
+  minHeight: 'calc(100vh - 3.5rem)',
+
+  '@bpHMax': {
+    minHeight: 'calc(100vh - 5.5rem)',
+  },
+
+  section: {
+    width: '100%',
+    height: 'auto',
   },
 })

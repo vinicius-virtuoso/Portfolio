@@ -1,11 +1,12 @@
+import { Hero } from '@/components/Hero'
+import { WarperSections } from '@/styles/global'
+
 export default function Home() {
   return (
-    <div>
-      <h1>Hello World</h1>
-      <h1>Hello World</h1>
-      <h1>Hello World</h1>
-      <h1>Hello World</h1>
-      <h1>Hello World</h1>
-    </div>
+    <WarperSections>
+      <section>
+        <Hero />
+      </section>
+    </WarperSections>
   )
 }
