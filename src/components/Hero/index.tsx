@@ -1,11 +1,31 @@
 import React from 'react'
-import { HeroContainer } from './styles'
+import { HeroContainer, SocialLink, TextContainer } from './styles'
 
 import { motion } from 'framer-motion'
+import { EnvelopeSimple, GithubLogo, LinkedinLogo } from 'phosphor-react'
+import { ButtonCV } from '../ButtonCV'
 
 export const Hero = () => {
   const nameHero = 'Vinicius Virtuoso'.split('')
   const professionHero = 'Desenvolvedor Web Front-end'.split('')
+
+  const socials = [
+    {
+      name: 'GitHub',
+      href: 'https://github.com/vinicius-virtuoso',
+      icon: <GithubLogo />,
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/vinicius-virtuoso',
+      icon: <LinkedinLogo />,
+    },
+    {
+      name: 'Email',
+      href: 'mailto:viniciusvirtuoso1902@gmail.com',
+      icon: <EnvelopeSimple />,
+    },
+  ]
 
   const container = {
     hidden: { opacity: 1 },
@@ -35,32 +55,34 @@ export const Hero = () => {
 
   return (
     <HeroContainer>
-      <div>
-        <motion.h1
-          initial="hidden"
-          animate="visible"
-          variants={container}
-          className="w-full text-4xl sm:text-6xl md:text-7xl xl:text-8xl 2xl:text-9xl text-center font-bold text-transparent bg-clip-text bg-gradient-to-br from-green-800 via-primary to-green-100 flex md:justify-center"
-        >
+      <TextContainer>
+        <motion.h1 initial="hidden" animate="visible" variants={container}>
           {nameHero.map((word, index) => (
             <motion.span key={index} variants={item}>
               {word === ' ' ? '\u00A0' : word}
             </motion.span>
           ))}
         </motion.h1>
-        <motion.p
-          initial="hidden"
-          animate="visible"
-          variants={container}
-          className="w-full text-right text-lg md:text-3xl text-gray-300 flex justify-center"
-        >
+        <motion.p initial="hidden" animate="visible" variants={container}>
           {professionHero.map((word, index) => (
             <motion.span key={index} variants={item2}>
               {word === ' ' ? '\u00A0' : word}
             </motion.span>
           ))}
         </motion.p>
-      </div>
+      </TextContainer>
+
+      <motion.ul initial="hidden" animate="visible" variants={container}>
+        {socials.map((social) => (
+          <SocialLink href={social.href} key={social.name}>
+            <motion.div variants={item}>
+              {social.icon}
+              <span>{social.name}</span>
+            </motion.div>
+          </SocialLink>
+        ))}
+      </motion.ul>
+      <ButtonCV />
     </HeroContainer>
   )
 }

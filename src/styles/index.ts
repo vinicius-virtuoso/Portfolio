@@ -23,9 +23,12 @@ export const {
       green600: '#006345',
       green500: '#23B632',
       green300: '#00b37e',
+      green200: '#15cf97',
     },
 
     fontSizes: {
+      xs: '.875rem',
+      base: '1rem',
       md: '1.125rem',
       lg: '1.25rem',
       xl: '1.5rem',
@@ -34,6 +37,7 @@ export const {
       '4xl': '4rem',
       '5xl': '5rem',
       '6xl': '6rem',
+      'title-medium': '2.5rem',
     },
 
     fonts: {
@@ -46,5 +50,6 @@ export const {
     bp1: '(min-width: 670px)',
     bp2: '(min-width: 991px)',
     bp3: '(min-width: 1024px)',
+    bp4: '(min-width: 1144px)',
   },
 })

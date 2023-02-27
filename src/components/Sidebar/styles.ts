@@ -8,7 +8,7 @@ export const SidebarContainer = styled('nav', {
 
   alignItems: 'start',
 
-  border: '1px dashed $green500',
+  border: '1px dashed $green600',
   boxShadow: '-1px 0 1px 3px rgba(0,0,0,0.3)',
   background: '$gray900',
 
@@ -29,6 +29,13 @@ export const SidebarContainer = styled('nav', {
   '@bp3': {
     display: 'grid',
     gridTemplateRows: '170px 1fr',
+    borderRight: '1px dashed $green600',
+    borderLeft: 'none',
+  },
+  '@bp4': {
+    display: 'grid',
+    gridTemplateRows: '170px 1fr',
+    border: '1px dashed $green600',
   },
 })
 
