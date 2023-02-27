@@ -22,6 +22,10 @@ export const ContainerProject = styled('main', {
   height: '100%',
   paddingTop: '3.5rem',
 
+  '@bpMax': {
+    paddingTop: '5.5rem',
+  },
+
   '@bp2': {
     paddingTop: 0,
   },

@@ -38,6 +38,7 @@ export const {
   },
   media: {
     bp0: '(min-height: 500px)',
+    bpHMax: '(min-height: 991px)',
     bp1: '(min-width: 670px)',
     bp2: '(min-width: 991px)',
     bp3: '(min-width: 1024px)',

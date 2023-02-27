@@ -19,6 +19,9 @@ export const HeaderContainer = styled('header', {
   '@bp2': {
     display: 'none',
   },
+  '@bpHMax': {
+    height: '5.5rem',
+  },
 })
 
 export const HamburgerContainer = styled('button', {
@@ -33,6 +36,12 @@ export const HamburgerContainer = styled('button', {
   color: '$gray100',
   background: 'transparent',
   border: 0,
+
+  '@bpHMax': {
+    width: '4rem',
+    height: '4rem',
+    fontSize: '$4xl',
+  },
 })
 
 export const Menu = styled('div', {
@@ -70,6 +79,10 @@ export const Menu = styled('div', {
     display: 'flex',
     justifyContent: 'flex-end',
     alignItems: 'center',
+
+    '@bpHMax': {
+      height: '5.5rem',
+    },
   },
 })
 
