@@ -54,35 +54,37 @@ export const Hero = () => {
   }
 
   return (
-    <HeroContainer>
-      <TextContainer>
-        <motion.h1 initial="hidden" animate="visible" variants={container}>
-          {nameHero.map((word, index) => (
-            <motion.span key={index} variants={item}>
-              {word === ' ' ? '\u00A0' : word}
-            </motion.span>
-          ))}
-        </motion.h1>
-        <motion.p initial="hidden" animate="visible" variants={container}>
-          {professionHero.map((word, index) => (
-            <motion.span key={index} variants={item2}>
-              {word === ' ' ? '\u00A0' : word}
-            </motion.span>
-          ))}
-        </motion.p>
-      </TextContainer>
+    <>
+      <HeroContainer>
+        <TextContainer>
+          <motion.h1 initial="hidden" animate="visible" variants={container}>
+            {nameHero.map((word, index) => (
+              <motion.span key={index} variants={item}>
+                {word === ' ' ? '\u00A0' : word}
+              </motion.span>
+            ))}
+          </motion.h1>
+          <motion.p initial="hidden" animate="visible" variants={container}>
+            {professionHero.map((word, index) => (
+              <motion.span key={index} variants={item2}>
+                {word === ' ' ? '\u00A0' : word}
+              </motion.span>
+            ))}
+          </motion.p>
+        </TextContainer>
 
-      <motion.ul initial="hidden" animate="visible" variants={container}>
-        {socials.map((social) => (
-          <SocialLink href={social.href} key={social.name}>
-            <motion.div variants={item}>
-              {social.icon}
-              <span>{social.name}</span>
-            </motion.div>
-          </SocialLink>
-        ))}
-      </motion.ul>
-      <ButtonCV />
-    </HeroContainer>
+        <motion.ul initial="hidden" animate="visible" variants={container}>
+          {socials.map((social) => (
+            <SocialLink href={social.href} key={social.name}>
+              <motion.div variants={item}>
+                {social.icon}
+                <span>{social.name}</span>
+              </motion.div>
+            </SocialLink>
+          ))}
+        </motion.ul>
+        <ButtonCV />
+      </HeroContainer>
+    </>
   )
 }

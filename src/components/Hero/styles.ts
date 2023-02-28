@@ -6,6 +6,7 @@ export const HeroContainer = styled('div', {
   height: '80vh',
   padding: '1rem',
   minHeight: '70vh',
+  position: 'relative',
 
   display: 'flex',
   flexDirection: 'column',
@@ -17,6 +18,7 @@ export const HeroContainer = styled('div', {
   '@bp3': {
     maxWidth: 600,
     margin: '0 auto',
+    height: '90vh',
   },
 
   ul: {

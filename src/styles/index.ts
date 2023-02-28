@@ -17,6 +17,7 @@ export const {
       'gray900-opacity': 'rgba(18, 18, 20, 0.5)',
       'gray800-opacity': 'rgba(32, 32, 36, 0.5)',
       gray800: '#202024',
+      gray600: '#707070',
       gray300: '#c4c4cc',
       gray100: '#e1e1e6',
 
