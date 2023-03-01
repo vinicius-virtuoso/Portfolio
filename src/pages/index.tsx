@@ -58,6 +58,7 @@ export default function Home({ projects, skills }: HomeProps) {
     return () => {
       intersectionsSections.disconnect()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
