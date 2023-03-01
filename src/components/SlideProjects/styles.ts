@@ -6,6 +6,13 @@ export const SlideContainer = styled(motion.div, {
   width: '100%',
   height: 'calc(100vh - 8.5rem)',
   a: { textDecoration: 'none', color: '$gray100' },
+  '@bp3': {
+    height: 'calc(100vh - 8.5rem)',
+  },
+  '@bpHMax': {
+    height: 'calc(100vh - 12.5rem)',
+    padding: '1rem',
+  },
 })
 
 export const ProjectContainer = styled(motion.div, {
@@ -34,9 +41,6 @@ export const ProjectContainer = styled(motion.div, {
         fontSize: '$2xl',
       },
 
-      '@bpHMax': {
-        fontSize: '$4xl',
-      },
       '@bp3': {
         fontSize: '$3xl',
       },
@@ -50,41 +54,16 @@ export const ProjectContainer = styled(motion.div, {
       color: '$gray300',
       lineHeight: 1.4,
 
-      '@bp1': {
-        display: 'none',
-      },
-
       '&:nth-of-type(2)': {
         display: 'none',
       },
-      '&:nth-of-type(3)': {
-        display: 'none',
-      },
 
-      '&:nth-of-type(4)': {
-        display: 'none',
-        '@bp1': {
-          display: 'block',
-          fontSize: '$base',
-        },
-        '@bpHMax': {
-          display: 'none',
-        },
-        '@bp3': {
-          display: 'none',
-        },
-      },
-      '&:nth-of-type(5)': {
+      '@bp0': {
         display: 'none',
 
-        '@bpHMax': {
+        '&:nth-of-type(2)': {
           display: 'block',
-          fontSize: '$xl',
-        },
-
-        '@bp3': {
-          display: 'block',
-          fontSize: '$lg',
+          marginTop: '.5rem',
         },
       },
     },
@@ -96,6 +75,10 @@ export const ProjectContainer = styled(motion.div, {
     maxWidth: '100%',
     objectFit: 'cover',
     maxHeight: '100px',
+
+    '@bp0': {
+      maxHeight: '220px',
+    },
 
     '@bp2': {
       maxHeight: '220px',

@@ -1,15 +1,11 @@
-import React from 'react'
+import { useNavigationLinks } from '@/context/ActiveContext'
+import Link from 'next/link'
 import { Logo } from '../Logo'
 import { LinkLi, ListMenu, SidebarContainer } from './styles'
 
-interface SidebarProps {
-  links: {
-    path: string
-    name: string
-  }[]
-}
+export const Sidebar = () => {
+  const { links, activeLink, handleNavigation } = useNavigationLinks()
 
-export const Sidebar = ({ links }: SidebarProps) => {
   const container = {
     hidden: { opacity: 1 },
     visible: {
@@ -37,20 +33,25 @@ export const Sidebar = ({ links }: SidebarProps) => {
 
       <ListMenu initial="hidden" animate="visible" variants={container}>
         {links.map((link, index) => (
-          <LinkLi
+          <Link
             key={index}
-            variants={item}
-            className={links[0].name == link.name ? 'active' : ''}
-            exit={{
-              x: 50,
-              opacity: 0,
-              transition: {
-                delay: (1 * index) / 10,
-              },
-            }}
+            href="#"
+            onClick={(event) => handleNavigation(event, link.path)}
+            className={activeLink === link.path ? 'active' : ''}
           >
-            {link.name}
-          </LinkLi>
+            <LinkLi
+              variants={item}
+              exit={{
+                x: 50,
+                opacity: 0,
+                transition: {
+                  delay: (1 * index) / 10,
+                },
+              }}
+            >
+              {link.name}
+            </LinkLi>
+          </Link>
         ))}
       </ListMenu>
     </SidebarContainer>

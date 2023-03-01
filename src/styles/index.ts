@@ -46,7 +46,7 @@ export const {
     },
   },
   media: {
-    bp0: '(min-height: 500px)',
+    bp0: '(min-height: 550px)',
     bpHMax: '(min-height: 991px)',
     bp1: '(min-width: 670px)',
     bp2: '(min-width: 991px)',

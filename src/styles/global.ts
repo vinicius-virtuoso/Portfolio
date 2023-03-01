@@ -67,8 +67,8 @@ export const WarperSections = styled('div', {
   display: 'flex',
   flexDirection: 'column',
   gap: '3rem',
-
   scrollbarWidth: 'none',
+  scrollBehavior: 'smooth',
 
   '&::-webkit-scrollbar': {
     display: 'none',
@@ -78,16 +78,18 @@ export const WarperSections = styled('div', {
     minHeight: 'calc(100vh - 5.5rem)',
   },
 
-  scrollSnapType: 'y mandatory',
-
   section: {
     width: '100%',
     height: 'auto',
     minHeight: 'calc(100vh - 5.5rem)',
     position: 'relative',
-    scrollSnapAlign: 'center',
 
     '@bp2': { padding: '1rem' },
+    '@bp3': {
+      padding: '0rem',
+      display: 'grid',
+      gridTemplateRows: '80px 1fr',
+    },
   },
 })
 

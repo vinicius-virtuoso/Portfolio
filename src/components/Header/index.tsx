@@ -10,16 +10,11 @@ import { Logo } from '../Logo'
 import { List, X } from 'phosphor-react'
 
 import { AnimatePresence } from 'framer-motion'
+import { useNavigationLinks } from '@/context/ActiveContext'
 
-interface HeaderProps {
-  links: {
-    path: string
-    name: string
-  }[]
-}
-
-export const Header = ({ links }: HeaderProps) => {
+export const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const { links, activeLink } = useNavigationLinks()
 
   const container = {
     hidden: { opacity: 1 },
@@ -72,7 +67,7 @@ export const Header = ({ links }: HeaderProps) => {
                     },
                   }}
                 >
-                  {link.name}
+                  <span>{link.name}</span>
                 </LinkLi>
               ))}
             </ListMenu>

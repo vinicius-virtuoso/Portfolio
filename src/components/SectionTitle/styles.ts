@@ -7,6 +7,8 @@ export const SectionTitleStyled = styled(motion.h2, {
   padding: '2rem 1rem',
 
   '@bp3': {
+    padding: '0',
+    height: 'auto',
     fontSize: '$3xl',
   },
 })

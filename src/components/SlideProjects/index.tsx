@@ -40,7 +40,7 @@ interface SlideProjectsProps {
 export const SlideProjects = ({ projects }: SlideProjectsProps) => {
   const [sliderRef] = useKeenSlider(
     {
-      mode: 'free-snap',
+      mode: 'snap',
       slides: {
         origin: 'center',
         perView: 1.1,
@@ -51,7 +51,21 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
           slides: {
             origin: 'auto',
             perView: 1.5,
-            spacing: 32,
+            spacing: 24,
+          },
+        },
+        '(min-width: 800px)': {
+          slides: {
+            origin: 'auto',
+            perView: 1.2,
+            spacing: 28,
+          },
+        },
+        '(min-width: 900px)': {
+          slides: {
+            origin: 'auto',
+            perView: 1.2,
+            spacing: 36,
           },
         },
       },
@@ -133,20 +147,13 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
               <div>
                 <p>{project.title}</p>
                 <span>
-                  {project.description.substring(0, 105).concat('...')}
+                  {project.description.length > 100
+                    ? project.description.substring(0, 100).concat('...')
+                    : project.description}
                 </span>
                 <span>
-                  {project.description.substring(0, 160).concat('...')}
-                </span>
-                <span>
-                  {project.description.substring(0, 160).concat('...')}
-                </span>
-                <span>
-                  {project.description.substring(0, 380).concat('...')}
-                </span>
-                <span>
-                  {project.description.length > 680
-                    ? project.description.substring(0, 680)
+                  {project.description.length > 199
+                    ? project.description.substring(0, 199).concat('...')
                     : project.description}
                 </span>
 

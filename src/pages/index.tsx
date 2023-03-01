@@ -1,11 +1,13 @@
 import { Hero } from '@/components/Hero'
-import { SectionTitle } from '@/components/SectionTitle'
+import { motion } from 'framer-motion'
 import { Separator } from '@/components/Separator'
 import { SlideProjects } from '@/components/SlideProjects'
 import { client } from '@/services/client'
 import { WarperSections } from '@/styles/global'
 import { gql } from '@apollo/client'
 import { GetStaticProps } from 'next'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigationLinks } from '@/context/ActiveContext'
 
 interface HomeProps {
   projects: ProjectsType[]
@@ -36,15 +38,32 @@ interface SkillType {
 }
 
 export default function Home({ projects, skills }: HomeProps) {
+  const { handleScrollActiveLink } = useNavigationLinks()
+  const [sss, setSss] = useState<any>()
+
+  useEffect(() => {
+    console.log(sss)
+  }, [sss])
+
   return (
     <WarperSections>
-      <section>
+      <motion.section
+        id="hero"
+        onViewportEnter={() => {
+          handleScrollActiveLink('hero')
+        }}
+      >
         <Hero />
         <Separator />
-      </section>
-      <section>
+      </motion.section>
+      <motion.section
+        id="projects"
+        onViewportEnter={() => {
+          handleScrollActiveLink('projects')
+        }}
+      >
         <SlideProjects projects={projects} />
-      </section>
+      </motion.section>
     </WarperSections>
   )
 }

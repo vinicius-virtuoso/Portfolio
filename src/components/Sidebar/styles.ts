@@ -50,6 +50,12 @@ export const ListMenu = styled(motion.ul, {
   justifyContent: 'start',
   flexDirection: 'column',
   gap: '.25rem',
+
+  '> .active': {
+    color: '$green600',
+    fontWeight: 'normal',
+    fontSize: '$lg',
+  },
 })
 
 export const LinkLi = styled(motion.li, {
@@ -58,10 +64,4 @@ export const LinkLi = styled(motion.li, {
   fontSize: '$xl',
   fontWeight: 'bold',
   transition: 'colors .2s ease-out',
-
-  '&.active': {
-    color: '$green600',
-    fontWeight: 'normal',
-    fontSize: '$lg',
-  },
 })

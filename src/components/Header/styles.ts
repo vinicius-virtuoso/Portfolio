@@ -105,6 +105,20 @@ export const LinkLi = styled(motion.li, {
   fontSize: '$xl',
   fontWeight: 'bold',
   transition: 'colors .2s ease-out',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'left',
+
+  span: {
+    display: 'flex',
+    width: '100%',
+    maxWidth: '60%',
+
+    '@bpHMax': {
+      maxWidth: '50%',
+    },
+  },
 
   '&.active': {
     color: '$green600',
