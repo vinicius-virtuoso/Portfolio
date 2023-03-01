@@ -5,6 +5,7 @@ import { SectionTitle } from '../SectionTitle'
 import { motion } from 'framer-motion'
 
 import 'keen-slider/keen-slider.min.css'
+import { ArrowUpRight } from 'phosphor-react'
 
 interface SlideProjectsProps {
   projects: {
@@ -64,7 +65,7 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
         '(min-width: 900px)': {
           slides: {
             origin: 'auto',
-            perView: 1.2,
+            perView: 2,
             spacing: 36,
           },
         },
@@ -158,7 +159,7 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
                 </span>
 
                 <LinkProject href={`/projects/${project.slug}`}>
-                  Ver detalhes
+                  Ver detalhes <ArrowUpRight />
                 </LinkProject>
               </div>
             </ProjectContainer>

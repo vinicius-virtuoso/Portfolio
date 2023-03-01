@@ -5,6 +5,7 @@ export const ButtonContainer = styled(motion.div, {
   width: '100%',
   padding: '1rem 2rem',
   border: '1px dashed $green600',
+  borderRadius: 4,
 
   textAlign: 'center',
   boxShadow: '0px 0px 2px 2px rgba(0,0,0,0.5)',

@@ -11,13 +11,13 @@ GlobaStyles()
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ActiveContextProvider>
-      <ContainerProject initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+    <ContainerProject initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <ActiveContextProvider>
         <Header />
         <Sidebar />
 
         <Component {...pageProps} />
-      </ContainerProject>
-    </ActiveContextProvider>
+      </ActiveContextProvider>
+    </ContainerProject>
   )
 }

@@ -11,10 +11,11 @@ import { List, X } from 'phosphor-react'
 
 import { AnimatePresence } from 'framer-motion'
 import { useNavigationLinks } from '@/context/ActiveContext'
+import Link from 'next/link'
 
 export const Header = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const { links, activeLink } = useNavigationLinks()
+  const { links, activeLink, handleNavigation, isOpen, closeMenu, openMenu } =
+    useNavigationLinks()
 
   const container = {
     hidden: { opacity: 1 },
@@ -39,14 +40,14 @@ export const Header = () => {
     <>
       <HeaderContainer>
         <Logo />
-        <HamburgerContainer onClick={() => setIsOpen(!isOpen)}>
+        <HamburgerContainer onClick={openMenu}>
           {!isOpen && <List />}
         </HamburgerContainer>
       </HeaderContainer>
 
       <Menu open={isOpen}>
         <header>
-          <HamburgerContainer onClick={() => setIsOpen(!isOpen)}>
+          <HamburgerContainer onClick={closeMenu}>
             {isOpen && <X />}
           </HamburgerContainer>
         </header>
@@ -55,20 +56,28 @@ export const Header = () => {
           {isOpen && (
             <ListMenu initial="hidden" animate="visible" variants={container}>
               {links.map((link, index) => (
-                <LinkLi
+                <Link
                   key={index}
-                  variants={item}
-                  className={links[0].name == link.name ? 'active' : ''}
-                  exit={{
-                    x: 50,
-                    opacity: 0,
-                    transition: {
-                      delay: (1 * index) / 10,
-                    },
+                  href="#"
+                  onClick={(event) => {
+                    closeMenu()
+                    handleNavigation(event, link.path)
                   }}
+                  className={activeLink === link.path ? 'active' : ''}
                 >
-                  <span>{link.name}</span>
-                </LinkLi>
+                  <LinkLi
+                    variants={item}
+                    exit={{
+                      x: 50,
+                      opacity: 0,
+                      transition: {
+                        delay: (1 * index) / 10,
+                      },
+                    }}
+                  >
+                    {link.name}
+                  </LinkLi>
+                </Link>
               ))}
             </ListMenu>
           )}

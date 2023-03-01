@@ -6,7 +6,7 @@ import { client } from '@/services/client'
 import { WarperSections } from '@/styles/global'
 import { gql } from '@apollo/client'
 import { GetStaticProps } from 'next'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useNavigationLinks } from '@/context/ActiveContext'
 
 interface HomeProps {
@@ -39,31 +39,36 @@ interface SkillType {
 
 export default function Home({ projects, skills }: HomeProps) {
   const { handleScrollActiveLink } = useNavigationLinks()
-  const [sss, setSss] = useState<any>()
+  const heroRef = useRef<HTMLElement>(null)
+  const projectsRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    console.log(sss)
-  }, [sss])
+    const options = {
+      threshold: 0.6,
+    }
+    const intersectionsSections = new IntersectionObserver(([entry]) => {
+      handleScrollActiveLink(entry.target.id)
+    }, options)
+
+    if (heroRef.current && projectsRef.current) {
+      intersectionsSections.observe(heroRef.current)
+      intersectionsSections.observe(projectsRef.current)
+    }
+
+    return () => {
+      intersectionsSections.disconnect()
+    }
+  }, [])
 
   return (
     <WarperSections>
-      <motion.section
-        id="hero"
-        onViewportEnter={() => {
-          handleScrollActiveLink('hero')
-        }}
-      >
+      <section id="hero" ref={heroRef}>
         <Hero />
         <Separator />
-      </motion.section>
-      <motion.section
-        id="projects"
-        onViewportEnter={() => {
-          handleScrollActiveLink('projects')
-        }}
-      >
+      </section>
+      <section id="projects" ref={projectsRef}>
         <SlideProjects projects={projects} />
-      </motion.section>
+      </section>
     </WarperSections>
   )
 }

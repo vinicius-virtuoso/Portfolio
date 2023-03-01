@@ -51,6 +51,6 @@ export const {
     bp1: '(min-width: 670px)',
     bp2: '(min-width: 991px)',
     bp3: '(min-width: 1024px)',
-    bp4: '(min-width: 1144px)',
+    bp4: '(min-width: 1320px)',
   },
 })

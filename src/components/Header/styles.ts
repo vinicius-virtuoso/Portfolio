@@ -97,6 +97,17 @@ export const ListMenu = styled(motion.ul, {
   justifyContent: 'start',
   flexDirection: 'column',
   gap: '.25rem',
+
+  '> a': {
+    textDecoration: 'none',
+    color: '$gray300',
+
+    '&.active': {
+      color: '$green600',
+      fontWeight: 'normal',
+      fontSize: '$lg',
+    },
+  },
 })
 
 export const LinkLi = styled(motion.li, {
@@ -118,12 +129,6 @@ export const LinkLi = styled(motion.li, {
     '@bpHMax': {
       maxWidth: '50%',
     },
-  },
-
-  '&.active': {
-    color: '$green600',
-    fontWeight: 'normal',
-    fontSize: '$lg',
   },
 
   '@bp0': {

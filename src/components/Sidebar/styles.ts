@@ -9,6 +9,7 @@ export const SidebarContainer = styled('nav', {
   alignItems: 'start',
 
   border: '1px dashed $green600',
+  borderRadius: 4,
   boxShadow: '-1px 0 1px 3px rgba(0,0,0,0.3)',
   background: '$gray900',
 
@@ -51,10 +52,15 @@ export const ListMenu = styled(motion.ul, {
   flexDirection: 'column',
   gap: '.25rem',
 
-  '> .active': {
-    color: '$green600',
-    fontWeight: 'normal',
-    fontSize: '$lg',
+  '> a': {
+    textDecoration: 'none',
+    color: '$gray300',
+
+    '&.active': {
+      color: '$green600',
+      fontWeight: 'normal',
+      fontSize: '$lg',
+    },
   },
 })
 

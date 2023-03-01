@@ -26,6 +26,10 @@ export const ProjectContainer = styled(motion.div, {
 
   background: '$gray800',
 
+  borderRadius: '4px',
+  boxShadow: '0px 0px 10px 2px rgba(0,0,0,0.7)',
+  overflow: 'hidden',
+
   'div:nth-of-type(2)': {
     width: '100%',
     height: '100%',
@@ -42,7 +46,7 @@ export const ProjectContainer = styled(motion.div, {
       },
 
       '@bp3': {
-        fontSize: '$3xl',
+        fontSize: '$2xl',
       },
     },
 
@@ -64,6 +68,13 @@ export const ProjectContainer = styled(motion.div, {
         '&:nth-of-type(2)': {
           display: 'block',
           marginTop: '.5rem',
+
+          '@bp3': {
+            fontSize: '$base',
+          },
+          '@bp4': {
+            fontSize: '$md',
+          },
         },
       },
     },
@@ -99,8 +110,10 @@ export const LinkProject = styled(Link, {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+  gap: 8,
 
   border: '1px dashed $green600',
+  borderRadius: 4,
 
   fontSize: '$md',
   fontWeight: 'bold',

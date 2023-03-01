@@ -22,6 +22,10 @@ export const GlobaStyles = globalCss({
     '&::-webkit-scrollbar': {
       display: 'none',
     },
+
+    '&.no-scroll': {
+      overflow: 'hidden',
+    },
   },
   'body, input,textarea,button': {
     fontFamily: '$Inter',
@@ -66,7 +70,8 @@ export const WarperSections = styled('div', {
   overflow: 'auto',
   display: 'flex',
   flexDirection: 'column',
-  gap: '3rem',
+  gap: '4rem',
+  scrollSnapType: 'y mandatory',
   scrollbarWidth: 'none',
   scrollBehavior: 'smooth',
 
@@ -76,6 +81,10 @@ export const WarperSections = styled('div', {
 
   '@bpHMax': {
     minHeight: 'calc(100vh - 5.5rem)',
+    gap: '7rem',
+  },
+  '@bp3': {
+    gap: '8rem',
   },
 
   section: {
@@ -83,12 +92,14 @@ export const WarperSections = styled('div', {
     height: 'auto',
     minHeight: 'calc(100vh - 5.5rem)',
     position: 'relative',
+    scrollSnapAlign: 'center',
 
     '@bp2': { padding: '1rem' },
     '@bp3': {
-      padding: '0rem',
+      padding: '1rem 0',
       display: 'grid',
       gridTemplateRows: '80px 1fr',
+      minHeight: 'calc(100vh - 4rem)',
     },
   },
 })
