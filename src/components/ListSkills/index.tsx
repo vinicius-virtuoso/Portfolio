@@ -54,14 +54,13 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(10, true, animation)
+      s.moveToIdx(1, true, animation)
     },
     updated(s) {
-      s.moveToIdx(s.track.details.abs + 10, true, animation)
+      s.moveToIdx(s.track.details.abs, true, animation)
     },
     animationEnded(s) {
-      s.moveToIdx(s.track.details.abs + 10, true, animation)
-    },
+      s.moveToIdx(s.track.details.abs, true, animation)
   })
 
   const [sliderRef2] = useKeenSlider<HTMLDivElement>({
@@ -96,13 +95,13 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(-10, true, animation)
+      s.moveToIdx(-1, true, animation)
     },
     updated(s) {
-      s.moveToIdx(s.track.details.abs - 10, true, animation)
+      s.moveToIdx(s.track.details.abs, true, animation)
     },
     animationEnded(s) {
-      s.moveToIdx(s.track.details.abs - 10, true, animation)
+      s.moveToIdx(s.track.details.abs, true, animation)
     },
   })
 
