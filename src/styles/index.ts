@@ -21,13 +21,16 @@ export const {
       gray300: '#c4c4cc',
       gray100: '#e1e1e6',
 
+      'green600-opacity': 'rgba(0, 99, 69, 0.082)',
       green600: '#006345',
+      'green500-opacity': 'rgba(35, 184, 50, 0.4)',
       green500: '#23B632',
       green300: '#00b37e',
       green200: '#15cf97',
     },
 
     fontSizes: {
+      xss: '.775rem',
       xs: '.875rem',
       base: '1rem',
       md: '1.125rem',

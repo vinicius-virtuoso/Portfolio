@@ -9,7 +9,7 @@ export const SectionTitle = ({ text }: SectionTitleProps) => {
   const title = text.split('')
 
   const container = {
-    hidden: { opacity: 1 },
+    hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {

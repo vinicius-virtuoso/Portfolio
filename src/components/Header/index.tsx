@@ -58,7 +58,7 @@ export const Header = () => {
               {links.map((link, index) => (
                 <Link
                   key={index}
-                  href="#"
+                  href={link.path}
                   onClick={(event) => {
                     closeMenu()
                     handleNavigation(event, link.path)

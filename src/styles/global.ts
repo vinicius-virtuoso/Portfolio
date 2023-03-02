@@ -33,7 +33,7 @@ export const GlobaStyles = globalCss({
   },
 })
 
-export const ContainerProject = styled(motion.main, {
+export const Container = styled(motion.main, {
   width: '100%',
   height: '100%',
   paddingTop: '3.5rem',
@@ -71,12 +71,21 @@ export const WarperSections = styled('div', {
   display: 'flex',
   flexDirection: 'column',
   gap: '4rem',
-  scrollSnapType: 'y mandatory',
-  scrollbarWidth: 'none',
+
   scrollBehavior: 'smooth',
 
   '&::-webkit-scrollbar': {
-    display: 'none',
+    width: 3,
+    background: '$gray800-opacity',
+    borderRadius: 4,
+  },
+  '&::-webkit-scrollbar-track': {
+    boxShadow: 'inset 0 0 6px rgba(0, 0, 0, 0.3)',
+  },
+
+  '&::-webkit-scrollbar-thumb': {
+    backgroundImage:
+      'linear-gradient(0deg, $gray800, $green500-opacity, $gray800)',
   },
 
   '@bpHMax': {
@@ -85,32 +94,26 @@ export const WarperSections = styled('div', {
   },
   '@bp3': {
     gap: '8rem',
+    padding: '1rem',
   },
 
   section: {
     width: '100%',
     height: 'auto',
-    minHeight: 'calc(100vh - 5.5rem)',
+    paddingTop: '3.5rem',
     position: 'relative',
-    scrollSnapAlign: 'center',
+    minHeight: '100vh',
 
+    '@bpHMax': {
+      paddingTop: '5.5rem',
+    },
     '@bp2': { padding: '1rem' },
     '@bp3': {
-      padding: '1rem 0',
+      padding: '0 0',
       display: 'grid',
       gridTemplateRows: '80px 1fr',
+      paddingTop: '0rem',
       minHeight: 'calc(100vh - 4rem)',
     },
-  },
-})
-
-export const bounce = keyframes({
-  '0%, 100%': {
-    transform: 'translateY(-25%)',
-    animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)',
-  },
-  '50%': {
-    transform: 'translateY(0)',
-    animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)',
   },
 })

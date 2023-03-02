@@ -22,22 +22,6 @@ interface SlideProjectsProps {
   }[]
 }
 
-// mode: 'free-snap',
-// slides: {
-//   origin: 'center',
-//   perView: 1.1,
-//   spacing: 18,
-// },
-// breakpoints: {
-//   '(min-width: 640px)': {
-//     slides: {
-//       origin: 'auto',
-//       perView: 1.5,
-//       spacing: 32,
-//     },
-//   },
-// },
-
 export const SlideProjects = ({ projects }: SlideProjectsProps) => {
   const [sliderRef] = useKeenSlider(
     {

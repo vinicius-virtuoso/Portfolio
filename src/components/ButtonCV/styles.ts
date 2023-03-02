@@ -12,11 +12,11 @@ export const ButtonContainer = styled(motion.div, {
   background: '$gray900',
 
   fontWeight: 'bold',
-  transition: 'colors 0.2s ease-in',
 
   cursor: 'pointer',
 
   '&:hover': {
+    transition: 'all 0.3s ease',
     background: '$gray800',
     borderStyle: 'solid',
   },

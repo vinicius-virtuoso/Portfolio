@@ -35,7 +35,7 @@ export const Sidebar = () => {
         {links.map((link, index) => (
           <Link
             key={index}
-            href="#"
+            href={link.path}
             onClick={(event) => handleNavigation(event, link.path)}
             className={activeLink === link.path ? 'active' : ''}
           >

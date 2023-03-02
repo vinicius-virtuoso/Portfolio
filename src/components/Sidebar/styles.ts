@@ -55,11 +55,14 @@ export const ListMenu = styled(motion.ul, {
   '> a': {
     textDecoration: 'none',
     color: '$gray300',
+    transition: 'all 0.2s ease-out',
+    fontWeight: 'bold',
 
     '&.active': {
-      color: '$green600',
+      color: '$green500',
       fontWeight: 'normal',
       fontSize: '$lg',
+      opacity: 0.5,
     },
   },
 })
@@ -68,6 +71,5 @@ export const LinkLi = styled(motion.li, {
   width: '100%',
   padding: '.25rem',
   fontSize: '$xl',
-  fontWeight: 'bold',
   transition: 'colors .2s ease-out',
 })

@@ -124,6 +124,7 @@ export const LinkProject = styled(Link, {
     fontSize: '$xl',
   },
   '&:hover': {
+    transition: 'all 0.3s ease',
     background: '$gray900',
     borderStyle: 'solid',
   },

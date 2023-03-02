@@ -70,8 +70,7 @@ export const ActiveContextProvider = ({
         behavior: 'smooth',
       })
 
-      window.history.pushState({}, '', ``)
-      setActiveLink(id)
+      window.history.pushState({}, '', id === 'hero' ? '/' : '')
     }
   }
 
