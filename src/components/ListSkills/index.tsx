@@ -61,6 +61,7 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     },
     animationEnded(s) {
       s.moveToIdx(s.track.details.abs, true, animation)
+    }
   })
 
   const [sliderRef2] = useKeenSlider<HTMLDivElement>({
