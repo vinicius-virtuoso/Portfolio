@@ -32,7 +32,7 @@ export const SectionTitle = ({ text }: SectionTitleProps) => {
       initial="hidden"
       whileInView="visible"
       variants={container}
-      viewport={{ once: false }}
+      viewport={{ once: true }}
     >
       {title.map((word, index) => (
         <motion.span key={index} variants={item}>
