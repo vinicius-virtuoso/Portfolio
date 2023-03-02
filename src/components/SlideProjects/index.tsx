@@ -116,7 +116,7 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
         className="keen-slider"
         initial="hidden"
         whileInView="visible"
-        viewport={{onde:true}}
+        viewport={{once:true}}
         variants={container}
       >
         {projects.map((project) => (
