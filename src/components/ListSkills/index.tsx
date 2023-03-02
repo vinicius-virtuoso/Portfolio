@@ -20,8 +20,7 @@ interface ListSkillsProps {
 }
 
 export const ListSkills = ({ skills }: ListSkillsProps) => {
-  const animation = { duration: 20000}
-  const animation2 = { duration: 50000}
+  const animation = { duration: 15000}
 
   const [sliderRef] = useKeenSlider<HTMLDivElement>({
     slides: {
@@ -55,13 +54,13 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(5, true, animation)
+      s.moveToIdx(10, true, animation)
     },
     updated(s) {
-      s.moveToIdx(s.track.details.abs, true, animation)
+      s.moveToIdx(s.track.details.abs + 10, true, animation)
     },
     animationEnded(s) {
-      s.moveToIdx(s.track.details.abs, true, animation)
+      s.moveToIdx(s.track.details.abs + 10, true, animation)
     },
   })
 
@@ -97,13 +96,13 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(-5, true, animation2)
+      s.moveToIdx(-10, true, animation2)
     },
     updated(s) {
-      s.moveToIdx(s.track.details.abs, true, animation2)
+      s.moveToIdx(s.track.details.abs - 10, true, animation)
     },
     animationEnded(s) {
-      s.moveToIdx(s.track.details.abs, true, animation2)
+      s.moveToIdx(s.track.details.abs - 10, true, animation)
     },
   })
 
