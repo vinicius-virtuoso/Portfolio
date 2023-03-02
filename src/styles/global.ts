@@ -10,14 +10,14 @@ export const GlobaStyles = globalCss({
   body: {
     '-webkit-font-smoothing': 'antialiased',
     fontFamily: '$Inter',
-    backgroundColor: '$gray900',
+
     color: '$gray100',
-    backgroundImage: `url(bg-mobile.min.svg)`,
+    background: ` url(bg-mobile.min.svg) $gray900`,
     '@bp3': {
-      backgroundImage: `url(bg-desktop.min.svg)`,
+      background: `url(bg-desktop.min.svg) $gray900`,
     },
 
-    backgroundSize: 'contain',
+    backgroundSize: 'cover',
     backgroundAttachment: 'fixed',
     backgroundRepeat: 'no-repeat',
     height: '100%',
