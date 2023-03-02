@@ -96,7 +96,7 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(-10, true, animation2)
+      s.moveToIdx(-10, true, animation)
     },
     updated(s) {
       s.moveToIdx(s.track.details.abs - 10, true, animation)
