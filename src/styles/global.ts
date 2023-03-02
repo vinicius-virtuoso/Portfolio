@@ -70,7 +70,7 @@ export const WarperSections = styled('div', {
   overflow: 'auto',
   display: 'flex',
   flexDirection: 'column',
-  gap: '4rem',
+  gap: '6.5rem',
 
   scrollBehavior: 'smooth',
 
@@ -99,10 +99,16 @@ export const WarperSections = styled('div', {
 
   section: {
     width: '100%',
-    height: 'auto',
-    paddingTop: '3.5rem',
+    height: '100vh',
     position: 'relative',
-    minHeight: '100vh',
+
+    '&:not(&:nth-of-type(1))': {
+      paddingTop: '3.5rem',
+
+      '@bp3': {
+        paddingTop: 0,
+      },
+    },
 
     '@bpHMax': {
       paddingTop: '5.5rem',

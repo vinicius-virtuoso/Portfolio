@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const HeroContainer = styled('div', {
   width: '100%',
-  height: '100vh',
+  height: '90vh',
   padding: '1rem',
 
   position: 'relative',
@@ -11,24 +11,6 @@ export const HeroContainer = styled('div', {
   display: 'flex',
   flexDirection: 'column',
   gap: '1rem',
-
-  '> div': {
-    width: '100%',
-    height: 270,
-
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-
-    '@bpHMax': {
-      height: 480,
-      gap: 20,
-    },
-    '@bp3': {
-      height: '85%',
-    },
-  },
 
   '@bpHMax': {
     alignItems: 'center',
