@@ -59,9 +59,9 @@ export const ListMenu = styled(motion.ul, {
     fontWeight: 'bold',
 
     '&.active': {
-      color: '$green500',
       fontWeight: 'normal',
       fontSize: '$lg',
+      color: '$green500',
       opacity: 0.5,
     },
   },

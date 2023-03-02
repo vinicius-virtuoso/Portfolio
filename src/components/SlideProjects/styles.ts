@@ -18,7 +18,7 @@ export const SlideContainer = styled(motion.div, {
 export const ProjectContainer = styled(motion.div, {
   width: '100%',
 
-  height: '90%',
+  height: '95%',
   minHeight: 300,
 
   display: 'flex',
@@ -99,7 +99,7 @@ export const ProjectContainer = styled(motion.div, {
     },
 
     '@bpHMax': {
-      maxHeight: '420px',
+      maxHeight: '320px',
     },
   },
 })

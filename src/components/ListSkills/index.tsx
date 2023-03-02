@@ -2,10 +2,12 @@ import { motion } from 'framer-motion'
 
 import { SectionTitle } from '../SectionTitle'
 import { CardSkill, FlexContainer, SkillsContainer } from './styles'
+
 import { useKeenSlider } from 'keen-slider/react'
 import 'keen-slider/keen-slider.min.css'
 
 import Image from 'next/image'
+import { SlideSkill } from '../SlideSkill'
 
 interface ListSkillsProps {
   skills: {
@@ -20,92 +22,6 @@ interface ListSkillsProps {
 }
 
 export const ListSkills = ({ skills }: ListSkillsProps) => {
-  const animation = { duration: 15000}
-
-  const [sliderRef] = useKeenSlider<HTMLDivElement>({
-    slides: {
-      perView: 1,
-      spacing: 10,
-    },
-    breakpoints: {
-      '(min-width: 640px)': {
-        slides: {
-          origin: 'auto',
-          perView: 1,
-          spacing: 26,
-        },
-      },
-      '(min-width: 800px)': {
-        slides: {
-          origin: 'auto',
-          perView: 2,
-          spacing: 28,
-        },
-      },
-      '(min-width: 900px)': {
-        slides: {
-          origin: 'auto',
-          perView: 8,
-          spacing: 10,
-        },
-      },
-    },
-    loop: true,
-    renderMode: 'performance',
-    drag: false,
-    created(s) {
-      s.moveToIdx(5, true, animation)
-    },
-    updated(s) {
-      s.moveToIdx(s.track.details.abs + 5, true, animation)
-    },
-    animationEnded(s) {
-      s.moveToIdx(s.track.details.abs + 5, true, animation)
-    }
-  })
-
-  const [sliderRef2] = useKeenSlider<HTMLDivElement>({
-    slides: {
-      perView: 1,
-      spacing: 10,
-    },
-    breakpoints: {
-      '(min-width: 640px)': {
-        slides: {
-          origin: 'auto',
-          perView: 1,
-          spacing: 26,
-        },
-      },
-      '(min-width: 800px)': {
-        slides: {
-          origin: 'auto',
-          perView: 2,
-          spacing: 28,
-        },
-      },
-      '(min-width: 900px)': {
-        slides: {
-          origin: 'auto',
-          perView: 8,
-          spacing: 10,
-        },
-      },
-    },
-    loop: true,
-    renderMode: 'performance',
-    drag: false,
-    created(s) {
-      s.moveToIdx(-5, true, animation)
-    },
-    updated(s) {
-      s.moveToIdx(s.track.details.abs -5, true, animation)
-    },
-    animationEnded(s) {
-      s.moveToIdx(s.track.details.abs - 5, true, animation)
-    },
-  })
-
   const container = {
     hidden: { opacity: 0 },
     visible: {
@@ -125,14 +41,6 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     },
   }
 
-  const arrDecorationSkills = [
-    sliderRef,
-    sliderRef2,
-    sliderRef,
-    sliderRef2,
-    sliderRef,
-  ]
-
   return (
     <SkillsContainer>
       <SectionTitle text="Habilidades" />
@@ -150,31 +58,29 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
             </motion.li>
           ))}
         </motion.ul>
-        <div>
-          {arrDecorationSkills.map((decorationSkill, index) => {
-            return (
-              <motion.div
-                ref={decorationSkill}
-                className="keen-slider"
-                key={index}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-              >
-                {skills?.map((skill) => (
-                  <CardSkill key={skill.id} className="keen-slider__slide">
-                    <Image
-                      src={skill.imageSkill.url}
-                      alt={skill.title}
-                      width={200}
-                      height={200}
-                    />
-                  </CardSkill>
-                ))}
-              </motion.div>
-            )
-          })}
-        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="slide-mobile"
+        >
+          <SlideSkill skills={skills} perViewQuant={2} />
+          <SlideSkill skills={skills} perViewQuant={2} direction="l" />
+          <SlideSkill skills={skills} perViewQuant={2} />
+          <SlideSkill skills={skills} perViewQuant={2} direction="l" />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="slide-desktop"
+        >
+          <SlideSkill skills={skills} perViewQuant={8} />
+          <SlideSkill skills={skills} perViewQuant={8} direction="l" />
+          <SlideSkill skills={skills} perViewQuant={8} />
+        </motion.div>
       </FlexContainer>
     </SkillsContainer>
   )

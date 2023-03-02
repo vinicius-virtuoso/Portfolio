@@ -4,7 +4,7 @@ import { Container, GlobaStyles } from '@/styles/global'
 import { Header } from '@/components/Header'
 
 import { Sidebar } from '@/components/Sidebar'
-import { MouseEvent, useState } from 'react'
+
 import { ActiveContextProvider } from '@/context/ActiveContext'
 
 GlobaStyles()

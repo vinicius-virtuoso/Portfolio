@@ -38,22 +38,23 @@ export const FlexContainer = styled('div', {
       width: '100%',
       maxHeight: '100%',
       gridTemplateColumns: 'repeat(2,1fr)',
-      gap: 12,
+      gap: 8,
       placeContent: 'space-between',
       minHeight: 400,
     },
     '@bpHMax': {
       gap: 16,
-      width: '40%',
+      width: '100%',
       maxHeight: 700,
       padding: '1rem 2rem',
+      gridTemplateColumns: 'repeat(2,1fr)',
     },
 
     li: {
       fontSize: '$xss',
 
       '@bp3': {
-        fontSize: '$md',
+        fontSize: '$base',
       },
       '@bpHMax': {
         fontSize: '$lg',
@@ -70,11 +71,14 @@ export const FlexContainer = styled('div', {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    flexWrap: 'wrap',
-    gap: '1rem',
+    flexDirection: 'column',
+    gap: '.5rem',
     overflow: 'hidden',
     maxHeight: 310,
-    opacity: 0.7,
+
+    '&.slide-desktop': {
+      display: 'none',
+    },
 
     '@bp0': {
       maxHeight: 550,
@@ -85,17 +89,23 @@ export const FlexContainer = styled('div', {
       boxShadow: 'inset 20px 0px 10px 5px #121214',
       borderRadius: 8,
       paddingTop: '5rem',
+
+      '&.slide-mobile': {
+        display: 'none',
+      },
+      '&.slide-desktop': {
+        display: 'flex',
+      },
     },
     '@bpHMax': {
       width: '100%',
       maxHeight: 550,
       paddingTop: '5rem',
-    },
 
-    '> div': {
-      width: '100%',
-      height: '100%',
-      overflow: 'hidden',
+      '&.slide-mobile': {
+        width: '30%',
+        display: 'flex',
+      },
     },
   },
 })

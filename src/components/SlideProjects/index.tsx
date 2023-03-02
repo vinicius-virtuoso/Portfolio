@@ -23,71 +23,38 @@ interface SlideProjectsProps {
 }
 
 export const SlideProjects = ({ projects }: SlideProjectsProps) => {
-  const [sliderRef] = useKeenSlider(
-    {
-      mode: 'snap',
-      slides: {
-        origin: 'center',
-        perView: 1.1,
-        spacing: 18,
-      },
-      breakpoints: {
-        '(min-width: 640px)': {
-          slides: {
-            origin: 'auto',
-            perView: 1.5,
-            spacing: 24,
-          },
-        },
-        '(min-width: 800px)': {
-          slides: {
-            origin: 'auto',
-            perView: 1.2,
-            spacing: 28,
-          },
-        },
-        '(min-width: 900px)': {
-          slides: {
-            origin: 'auto',
-            perView: 2,
-            spacing: 36,
-          },
-        },
-      },
-      loop: true,
+  const [sliderRef] = useKeenSlider({
+    mode: 'snap',
+    slides: {
+      origin: 'center',
+      perView: 1.1,
+      spacing: 18,
     },
 
-    [
-      (slider) => {
-        let timeout: ReturnType<typeof setTimeout>
-        let mouseOver = false
-        function clearNextTimeout() {
-          clearTimeout(timeout)
-        }
-        function nextTimeout() {
-          clearTimeout(timeout)
-          if (mouseOver) return
-          timeout = setTimeout(() => {
-            slider.next()
-          }, 2000)
-        }
-        slider.on('created', () => {
-          slider.container.addEventListener('mouseover', () => {
-            mouseOver = true
-            clearNextTimeout()
-          })
-          slider.container.addEventListener('mouseout', () => {
-            mouseOver = false
-            nextTimeout()
-          })
-          nextTimeout()
-        })
-        slider.on('dragStarted', clearNextTimeout)
-        slider.on('animationEnded', nextTimeout)
-        slider.on('updated', nextTimeout)
+    breakpoints: {
+      '(min-width: 640px)': {
+        slides: {
+          origin: 'auto',
+          perView: 1.5,
+          spacing: 24,
+        },
       },
-    ]
-  )
+      '(min-width: 800px)': {
+        slides: {
+          origin: 'auto',
+          perView: 1.2,
+          spacing: 28,
+        },
+      },
+      '(min-width: 900px)': {
+        slides: {
+          origin: 'auto',
+          perView: 2,
+          spacing: 36,
+        },
+      },
+    },
+  })
 
   const container = {
     hidden: { opacity: 1 },
@@ -116,7 +83,7 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
         className="keen-slider"
         initial="hidden"
         whileInView="visible"
-        viewport={{once:true}}
+        viewport={{ once: true }}
         variants={container}
       >
         {projects.map((project) => (

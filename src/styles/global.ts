@@ -12,8 +12,13 @@ export const GlobaStyles = globalCss({
     fontFamily: '$Inter',
     backgroundColor: '$gray900',
     color: '$gray100',
-    backgroundImage: `url(bg-project.svg)`,
-    backgroundSize: 'cover',
+    backgroundImage: `url(bg-mobile.min.svg)`,
+    '@bp3': {
+      backgroundImage: `url(bg-desktop.min.svg)`,
+    },
+
+    backgroundSize: 'contain',
+    backgroundAttachment: 'fixed',
     backgroundRepeat: 'no-repeat',
     height: '100%',
 
@@ -104,15 +109,16 @@ export const WarperSections = styled('div', {
 
     '&:not(&:nth-of-type(1))': {
       paddingTop: '3.5rem',
+      background: '$gray900',
 
       '@bp3': {
         paddingTop: 0,
       },
+      '@bpHMax': {
+        paddingTop: '5.5rem',
+      },
     },
 
-    '@bpHMax': {
-      paddingTop: '5.5rem',
-    },
     '@bp2': { padding: '1rem' },
     '@bp3': {
       padding: '0 0',
