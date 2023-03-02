@@ -142,7 +142,7 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
           initial="hidden"
           whileInView="visible"
           variants={container}
-          viewport={{ once: false }}
+          viewport={{ once: true }}
         >
           {skills.map((skill) => (
             <motion.li key={skill.id} variants={item}>
