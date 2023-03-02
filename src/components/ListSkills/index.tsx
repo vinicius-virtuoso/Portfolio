@@ -54,13 +54,13 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(1, true, animation)
+      s.moveToIdx(5, true, animation)
     },
     updated(s) {
-      s.moveToIdx(s.track.details.abs, true, animation)
+      s.moveToIdx(s.track.details.abs + 5, true, animation)
     },
     animationEnded(s) {
-      s.moveToIdx(s.track.details.abs, true, animation)
+      s.moveToIdx(s.track.details.abs + 5, true, animation)
     }
   })
 
@@ -96,13 +96,13 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
     renderMode: 'performance',
     drag: false,
     created(s) {
-      s.moveToIdx(-1, true, animation)
+      s.moveToIdx(-5, true, animation)
     },
     updated(s) {
-      s.moveToIdx(s.track.details.abs, true, animation)
+      s.moveToIdx(s.track.details.abs -5, true, animation)
     },
     animationEnded(s) {
-      s.moveToIdx(s.track.details.abs, true, animation)
+      s.moveToIdx(s.track.details.abs - 5, true, animation)
     },
   })
 
