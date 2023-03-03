@@ -5,24 +5,40 @@ import { motion } from 'framer-motion'
 import { EnvelopeSimple, GithubLogo, LinkedinLogo } from 'phosphor-react'
 import { ButtonCV } from '../ButtonCV'
 
-export const Hero = () => {
+interface HeroProps {
+  personal: {
+    title: string
+    subtitle: string
+    description: string
+    socials: {
+      github: string
+      linkedIn: string
+      email: string
+    }
+    personalImage: {
+      url: string
+    }
+  }
+}
+
+export const Hero = ({ personal }: HeroProps) => {
   const nameHero = 'Vinicius Virtuoso'.split('')
   const professionHero = 'Desenvolvedor Web Front-end'.split('')
 
   const socials = [
     {
       name: 'GitHub',
-      href: 'https://github.com/vinicius-virtuoso',
+      href: personal.socials.github,
       icon: <GithubLogo />,
     },
     {
       name: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/vinicius-virtuoso',
+      href: personal.socials.linkedIn,
       icon: <LinkedinLogo />,
     },
     {
       name: 'Email',
-      href: 'mailto:viniciusvirtuoso1902@gmail.com',
+      href: personal.socials.email,
       icon: <EnvelopeSimple />,
     },
   ]

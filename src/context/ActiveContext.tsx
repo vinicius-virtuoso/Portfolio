@@ -35,10 +35,9 @@ export const ActiveContextProvider = ({
   const [activeLink, setActiveLink] = useState('')
   const links = [
     { path: 'hero', name: 'Inicio' },
+    { path: 'about', name: 'Sobre' },
     { path: 'projects', name: 'Projetos' },
     { path: 'skills', name: 'Habilidades' },
-    { path: 'about', name: 'Sobre' },
-    { path: 'contact', name: 'Contato' },
   ]
 
   useEffect(() => {
