@@ -91,7 +91,12 @@ export const Hero = ({ personal }: HeroProps) => {
 
         <motion.ul initial="hidden" animate="visible" variants={container}>
           {socials.map((social) => (
-            <SocialLink href={social.href} key={social.name}>
+            <SocialLink
+              href={social.href}
+              target="_blank"
+              rel="noopener"
+              key={social.name}
+            >
               <motion.div variants={item}>
                 {social.icon}
                 <span>{social.name}</span>

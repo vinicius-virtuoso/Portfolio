@@ -105,7 +105,6 @@ export const WarperSections = styled('div', {
   section: {
     width: '100%',
     height: '100vh',
-    position: 'relative',
 
     '&:not(&:nth-of-type(1))': {
       paddingTop: '3.5rem',

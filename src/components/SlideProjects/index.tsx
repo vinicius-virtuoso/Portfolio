@@ -1,11 +1,18 @@
 import Image from 'next/image'
 import { useKeenSlider } from 'keen-slider/react'
-import { LinkProject, ProjectContainer, SlideContainer } from './styles'
+import {
+  LinkProject,
+  ProjectContainer,
+  SlideContainer,
+  Flex,
+  LinkIn,
+} from './styles'
 import { SectionTitle } from '../SectionTitle'
+
 import { motion } from 'framer-motion'
 
 import 'keen-slider/keen-slider.min.css'
-import { ArrowUpRight } from 'phosphor-react'
+import { ArrowRight, ArrowUpRight } from 'phosphor-react'
 
 interface SlideProjectsProps {
   projects: {
@@ -77,7 +84,19 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
 
   return (
     <>
-      <SectionTitle text="Projetos" />
+      <Flex>
+        <SectionTitle text="Projetos" />
+        <motion.div
+          initial={{ opacity: 0, scale: 0 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+        >
+          <LinkIn href="/projects">
+            Ver todos <ArrowRight weight="bold" />
+          </LinkIn>
+        </motion.div>
+      </Flex>
+
       <SlideContainer
         ref={sliderRef}
         className="keen-slider"
@@ -111,7 +130,7 @@ export const SlideProjects = ({ projects }: SlideProjectsProps) => {
                 </span>
 
                 <LinkProject href={`/projects/${project.slug}`}>
-                  Ver detalhes <ArrowUpRight />
+                  Ver detalhes <ArrowUpRight weight="bold" />
                 </LinkProject>
               </div>
             </ProjectContainer>

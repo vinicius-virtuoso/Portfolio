@@ -129,13 +129,13 @@ export const getStaticProps: GetStaticProps = async () => {
             url(transformation: { document: { output: { format: png } } })
           }
         }
-        modelProjects(stage: PUBLISHED, first: 2000) {
+        modelProjects(stage: PUBLISHED, first: 4, where: { emphasis: true }) {
           id
           title
           description
           slug
           projectImage {
-            url(transformation: { image: { resize: { width: 1000 } } })
+            url(transformation: { image: { resize: { width: 800 } } })
           }
           techsOfProject
           githubUrl

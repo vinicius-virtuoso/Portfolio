@@ -129,3 +129,39 @@ export const LinkProject = styled(Link, {
     borderStyle: 'solid',
   },
 })
+
+export const Flex = styled('div', {
+  width: '100%',
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  paddingRight: '1rem',
+  paddingBottom: '.5rem',
+})
+
+export const LinkIn = styled(Link, {
+  width: '100%',
+  maxWidth: 150,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+  textDecoration: 'none',
+  textAlign: 'center',
+  boxShadow: '0px 0px 2px 2px rgba(0,0,0,0.5)',
+  background: '$gray900',
+
+  fontWeight: 'bold',
+  padding: '.7rem .5rem',
+  border: '1px dashed $green600',
+  borderRadius: 4,
+
+  color: '$gray300',
+  fontSize: '$base',
+
+  '&:hover': {
+    transition: 'all 0.3s ease',
+    background: '$gray800',
+    borderStyle: 'solid',
+  },
+})

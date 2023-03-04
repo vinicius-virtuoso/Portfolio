@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
 } from 'react'
+import { useRouter } from 'next/router'
 
 interface ActiveContextProviderProps {
   children: ReactNode
@@ -31,6 +32,7 @@ const ActiveContextRoot = createContext<ActiveContextRootTypes>(
 export const ActiveContextProvider = ({
   children,
 }: ActiveContextProviderProps) => {
+  const { pathname, push } = useRouter()
   const [isOpen, setIsOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('')
   const links = [
@@ -48,6 +50,13 @@ export const ActiveContextProvider = ({
     }
   }, [isOpen])
 
+  useEffect(() => {
+    console.log(pathname)
+    if (pathname.startsWith('/projects')) {
+      setActiveLink('projects')
+    }
+  }, [pathname])
+
   const openMenu = () => {
     setIsOpen(true)
   }
@@ -64,12 +73,27 @@ export const ActiveContextProvider = ({
 
     const element = document.getElementById(id)
 
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-      })
+    if (pathname !== '/projects') {
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+        })
 
-      window.history.pushState({}, '', id === 'hero' ? '/' : '')
+        window.history.pushState({}, '', id === 'hero' ? '/' : '')
+      }
+    } else {
+      push('/').then(() => {
+        setTimeout(() => {
+          const element2 = document.getElementById(id)
+          if (element2) {
+            element2.scrollIntoView({
+              behavior: 'smooth',
+            })
+
+            window.history.pushState({}, '', id === 'hero' ? '/' : '')
+          }
+        }, 500)
+      })
     }
   }
 
