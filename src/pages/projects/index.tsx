@@ -44,5 +44,6 @@ export const getStaticProps: GetStaticProps = async () => {
     props: {
       projects: [...formatData],
     },
+    revalidate: 60 * 60 * 36,
   }
 }
