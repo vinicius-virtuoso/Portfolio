@@ -72,7 +72,7 @@ export const ActiveContextProvider = ({
 
     const element = document.getElementById(id)
 
-    if (pathname !== '/projects') {
+    if (!pathname.startsWith('/projects')) {
       if (element) {
         element.scrollIntoView({
           behavior: 'smooth',

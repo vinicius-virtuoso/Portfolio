@@ -36,7 +36,7 @@ export const ProjectsList = () => {
     modelProjects: ProjectsType[]
   }>(
     gql`
-      query ModelProject($word: String) {
+      query ModelProjects($word: String) {
         modelProjects(
           stage: PUBLISHED
           first: 999
