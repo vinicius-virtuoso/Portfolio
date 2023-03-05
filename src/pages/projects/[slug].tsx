@@ -19,7 +19,7 @@ interface ProjectsType {
 }
 
 export default function Project({ project }: ProjectProps) {
-  return <div>{project.title}</div>
+  return <div>{project?.title}</div>
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
