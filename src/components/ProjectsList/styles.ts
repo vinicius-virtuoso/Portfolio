@@ -60,8 +60,8 @@ export const CardContainer = styled(motion.div, {
   height: '100%',
   overflow: 'hidden',
   borderRadius: 4,
-  border: '1px dashed $green600',
   boxShadow: '0px 5px 10px 5px rgba(0,0,0,0.25)',
+  border: '1px dashed $green600',
   position: 'relative',
 
   '&:hover': {

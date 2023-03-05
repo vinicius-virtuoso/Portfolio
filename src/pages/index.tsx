@@ -36,9 +36,6 @@ interface ProjectsType {
   projectImage: {
     url: string
   }
-  techsOfProject: string[]
-  githubUrl: string
-  projectPreview: string | null
 }
 
 interface SkillType {
@@ -111,35 +108,30 @@ export const getStaticProps: GetStaticProps = async () => {
   }>({
     query: gql`
       query {
-        modelPersonals(stage: PUBLISHED) {
-          title
-          subtitle
-          socials
-          description
+        modelPersonals(first: 1, stage: PUBLISHED) {
           personalImage {
             url(transformation: { image: { resize: { width: 500 } } })
           }
-        }
-        modelSkills(stage: PUBLISHED, first: 2000) {
-          id
+          socials
           title
-          slug
+          subtitle
           description
-          imageSkill {
-            url(transformation: { document: { output: { format: png } } })
-          }
         }
         modelProjects(stage: PUBLISHED, first: 4, where: { emphasis: true }) {
           id
+          slug
           title
           description
-          slug
           projectImage {
-            url(transformation: { image: { resize: { width: 800 } } })
+            url(transformation: { image: { resize: { width: 700 } } })
           }
-          techsOfProject
-          githubUrl
-          projectPreview
+        }
+        modelSkills(where: { experiencieSkill: true }, first: 999) {
+          id
+          title
+          imageSkill {
+            url(transformation: { document: { output: { format: png } } })
+          }
         }
       }
     `,

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { ArrowLeft } from 'phosphor-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { SearchProject } from '../SearchProject'
 import {
@@ -15,11 +15,12 @@ import {
 
 import { AnimatePresence, motion } from 'framer-motion'
 
-interface ProjectsProps {
-  projects: projectsType[]
-}
+import { gql, useQuery } from '@apollo/client'
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
+import { SkeletonComponent } from '../SkeletonCard'
 
-interface projectsType {
+interface ProjectsType {
   id: string
   title: string
   slug: string
@@ -29,58 +30,44 @@ interface projectsType {
   }
 }
 
-export const ProjectsList = ({ projects }: ProjectsProps) => {
-  const [filterProjects, setFilterProjects] = useState<projectsType[]>(
-    [] as projectsType[]
-  )
+export const ProjectsList = () => {
   const [value, setValue] = useState('')
-  const projectsMount = projects.map(
-    (project) =>
-      (project = {
-        ...project,
-        techsOfProject: project.techsOfProject.map((tech) =>
-          tech.toLowerCase()
-        ),
-      })
-  )
-
-  const handleChangesFilter = useCallback(
-    (word: string) => {
-      if (word.trim() !== '') {
-        const projectsFiltered = filterProjects.filter(
-          (project) =>
-            project.techsOfProject.find((tech) =>
-              tech
-                .toLowerCase()
-                .replace(/[^\w\s]|_/g, '')
-                .replace(/\s+/g, '')
-                .startsWith(
-                  word
-                    .toLowerCase()
-                    .replace(/[^\w\s]|_/g, '')
-                    .replace(/\s+/g, '')
-                )
-            ) ||
-            project.title.toLowerCase().startsWith(word.toLowerCase()) ||
-            project.title.toLowerCase().includes(word.toLowerCase())
-        )
-
-        setFilterProjects(projectsFiltered)
-      } else {
-        setFilterProjects([...projectsMount])
+  const { data, loading, error, refetch } = useQuery<{
+    modelProjects: ProjectsType[]
+  }>(
+    gql`
+      query ModelProject($word: String) {
+        modelProjects(
+          stage: PUBLISHED
+          first: 999
+          where: {
+            OR: [
+              { title_contains: $word }
+              { modelSkills_some: { slug_contains: $word } }
+            ]
+          }
+        ) {
+          id
+          slug
+          title
+          projectImage {
+            url(transformation: { image: { resize: { width: 700 } } })
+          }
+        }
       }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [value]
+    `,
+    {
+      variables: {
+        word: value
+          .trim()
+          .replace(/[^\w\s]|_/g, '')
+          .replace(/\s+/g, ''),
+      },
+    }
   )
 
   useEffect(() => {
-    setFilterProjects([...projectsMount])
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  useEffect(() => {
-    handleChangesFilter(value)
+    refetch()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])
 
@@ -117,27 +104,39 @@ export const ProjectsList = ({ projects }: ProjectsProps) => {
         layout
       >
         <AnimatePresence>
-          {filterProjects.length !== 0 ? (
-            filterProjects.map((project) => (
-              <CardContainer key={project.id} layout>
-                <CardProject href={`/projects/${project.slug}`}>
-                  <Image
-                    src={project.projectImage.url}
-                    alt={project.title}
-                    width={300}
-                    height={200}
-                  />
-                  <CardDetails>
-                    <p>{project.title}</p>
-                  </CardDetails>
-                </CardProject>
-              </CardContainer>
-            ))
+          {loading ? (
+            <>
+              <SkeletonComponent />
+              <SkeletonComponent />
+              <SkeletonComponent />
+              <SkeletonComponent />
+              <SkeletonComponent />
+            </>
           ) : (
-            <EmptyCard initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <h4>Nenhum projeto encontrado!</h4>
-              <span>Pesquise por outro nome ou tecnologia.</span>
-            </EmptyCard>
+            <>
+              {data?.modelProjects.length !== 0 ? (
+                data?.modelProjects.map((project) => (
+                  <CardContainer key={project.id} layout>
+                    <CardProject href={`/projects/${project.slug}`}>
+                      <Image
+                        src={project.projectImage.url}
+                        alt={project.title}
+                        width={300}
+                        height={200}
+                      />
+                      <CardDetails>
+                        <p>{project.title}</p>
+                      </CardDetails>
+                    </CardProject>
+                  </CardContainer>
+                ))
+              ) : (
+                <EmptyCard initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                  <h4>Nenhum projeto encontrado!</h4>
+                  <span>Pesquise por outro nome ou tecnologia.</span>
+                </EmptyCard>
+              )}
+            </>
           )}
         </AnimatePresence>
       </Content>

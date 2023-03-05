@@ -23,9 +23,6 @@ interface SlideProjectsProps {
     projectImage: {
       url: string
     }
-    techsOfProject: string[]
-    githubUrl: string
-    projectPreview: string | null
   }[]
 }
 

@@ -51,7 +51,6 @@ export const ActiveContextProvider = ({
   }, [isOpen])
 
   useEffect(() => {
-    console.log(pathname)
     if (pathname.startsWith('/projects')) {
       setActiveLink('projects')
     }
