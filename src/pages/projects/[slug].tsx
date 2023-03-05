@@ -60,6 +60,8 @@ export const getStaticProps: GetStaticProps<any, { slug: string }> = async ({
     },
   })
 
+  console.log(data.modelProjects[0])
+
   return {
     props: {
       project: data.modelProjects[0],
