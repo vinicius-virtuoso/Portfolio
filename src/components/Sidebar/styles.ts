@@ -16,7 +16,7 @@ export const SidebarContainer = styled('nav', {
   header: {
     width: '100%',
     height: '100%',
-    background: '$gray800-opacity',
+    background: '$gray900',
     padding: '2rem',
     display: 'flex',
     alignItems: 'center',
@@ -41,7 +41,7 @@ export const SidebarContainer = styled('nav', {
 export const ListMenu = styled(motion.ul, {
   width: '100%',
   height: '100%',
-  padding: '5rem 2rem',
+  padding: '8rem 2rem 5rem 2rem',
   listStyle: 'none',
 
   display: 'flex',

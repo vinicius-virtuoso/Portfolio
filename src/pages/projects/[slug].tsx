@@ -1,3 +1,4 @@
+import { Head } from '@/components/Head'
 import { ProjectDetails } from '@/components/ProjectDetails'
 import { client } from '@/services/client'
 import { gql } from '@apollo/client'
@@ -27,9 +28,12 @@ interface ProjectsType {
 
 export default function Project({ project }: ProjectProps) {
   return (
-    <section>
-      <ProjectDetails project={project} />
-    </section>
+    <>
+      <Head title={`Projeto: ${project.title}`} />
+      <section>
+        <ProjectDetails project={project} />
+      </section>
+    </>
   )
 }
 

@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react'
 import { useNavigationLinks } from '@/context/ActiveContext'
 import { ListSkills } from '@/components/ListSkills'
 import { AboutMe } from '@/components/AboutMe'
+import { Head } from '@/components/Head'
 
 interface HomeProps {
   personal: PersonalType[]
@@ -83,20 +84,23 @@ export default function Home({ personal, projects, skills }: HomeProps) {
   }, [])
 
   return (
-    <WarperSections>
-      <section id="hero" ref={heroRef}>
-        <Hero personal={personal[0]} />
-      </section>
-      <section id="about" ref={aboutMeRef}>
-        <AboutMe personal={personal[0]} />
-      </section>
-      <section id="projects" ref={projectsRef}>
-        <SlideProjects projects={projects} />
-      </section>
-      <section id="skills" ref={skillsRef}>
-        <ListSkills skills={skills} />
-      </section>
-    </WarperSections>
+    <>
+      <Head title="Inicio" />
+      <WarperSections>
+        <section id="hero" ref={heroRef}>
+          <Hero personal={personal[0]} />
+        </section>
+        <section id="about" ref={aboutMeRef}>
+          <AboutMe personal={personal[0]} />
+        </section>
+        <section id="projects" ref={projectsRef}>
+          <SlideProjects projects={projects} />
+        </section>
+        <section id="skills" ref={skillsRef}>
+          <ListSkills skills={skills} />
+        </section>
+      </WarperSections>
+    </>
   )
 }
 
