@@ -10,8 +10,8 @@ export const SlideContainer = styled(motion.div, {
     height: 'calc(100vh - 8.5rem)',
 
     '> div.keen-slider__slide': {
-      minHeight: '620px !important',
-      maxHeight: '620px',
+      minHeight: '680px !important',
+      maxHeight: '680px',
     },
   },
   '@bpHMax': {
