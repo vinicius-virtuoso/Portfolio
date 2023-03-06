@@ -1,10 +1,9 @@
 import Image from 'next/image'
-import { ArrowLeft } from 'phosphor-react'
+
 import { useEffect, useState } from 'react'
 
 import { SearchProject } from '../SearchProject'
 import {
-  BackButton,
   CardContainer,
   CardDetails,
   CardProject,
@@ -13,18 +12,17 @@ import {
   EmptyCard,
 } from './styles'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 
 import { gql, useQuery } from '@apollo/client'
-import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'
 import { SkeletonComponent } from '../SkeletonCard'
+import { BackLink } from '../BackLink'
 
 interface ProjectsType {
   id: string
   title: string
   slug: string
-  techsOfProject: string[]
   projectImage: {
     url: string
   }
@@ -84,16 +82,7 @@ export const ProjectsList = () => {
 
   return (
     <ContainerList>
-      <motion.div
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        <BackButton href="/">
-          <ArrowLeft />
-          Voltar
-        </BackButton>
-      </motion.div>
+      <BackLink href="/" />
       <div>
         <SearchProject setValue={setValue} value={value} />
       </div>

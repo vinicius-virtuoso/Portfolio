@@ -5,7 +5,7 @@ import { ButtonContainer } from './styles'
 export const ButtonCV = () => {
   const saveFile = () => {
     saveAs(
-      '/cv/Curriculo Vinicius Eduardo Virtuoso.pdf',
+      '/cv/Curriculo Vinicius Virtuoso Front.pdf',
       'Curriculo Vinicius Virtuoso.pdf'
     )
   }

@@ -12,9 +12,9 @@ export const GlobaStyles = globalCss({
     fontFamily: '$Inter',
 
     color: '$gray100',
-    background: ` url(bg-mobile.min.svg) $gray900`,
+    background: ` url(/bg-mobile.min.svg) $gray900`,
     '@bp3': {
-      background: `url(bg-desktop.min.svg) $gray900`,
+      background: `url(/bg-desktop.min.svg) $gray900`,
     },
 
     backgroundSize: 'cover',

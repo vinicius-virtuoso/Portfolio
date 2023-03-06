@@ -1,3 +1,4 @@
+import { ProjectDetails } from '@/components/ProjectDetails'
 import { client } from '@/services/client'
 import { gql } from '@apollo/client'
 import { GetStaticPaths, GetStaticProps } from 'next'
@@ -12,23 +13,29 @@ interface ProjectsType {
   title: string
   description: string
   slug: string
-  modelSkills: string[]
+  githubUrl: string
+  projectPreview: string
+  obsProject: string
+  modelSkills: {
+    slug: string
+    title: string
+  }[]
   projectImage: {
     url: string
   }
 }
 
 export default function Project({ project }: ProjectProps) {
-  return <div>{project?.title}</div>
+  return (
+    <section>
+      <ProjectDetails project={project} />
+    </section>
+  )
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
   return {
-    paths: [
-      { params: { slug: 'habits' } },
-      { params: { slug: 'ignite-shop' } },
-      { params: { slug: 'sort-you-techs' } },
-    ],
+    paths: [{ params: { slug: 'habits' } }],
     fallback: true,
   }
 }
@@ -46,7 +53,11 @@ export const getStaticProps: GetStaticProps<any, { slug: string }> = async ({
           slug
           title
           description
+          githubUrl
+          projectPreview
+          obsProject
           modelSkills {
+            slug
             title
           }
           projectImage {

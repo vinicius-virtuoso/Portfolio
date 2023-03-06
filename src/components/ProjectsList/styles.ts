@@ -118,39 +118,6 @@ export const CardDetails = styled('div', {
   },
 })
 
-export const BackButton = styled(Link, {
-  width: '100%',
-  maxWidth: 'max-content',
-  display: 'flex',
-  alignItems: 'center',
-
-  gap: 8,
-  textDecoration: 'none',
-
-  background: '$gray900',
-
-  fontWeight: 'bold',
-  padding: '.3rem 0',
-
-  borderRadius: 4,
-
-  color: '$gray300',
-  fontSize: '$base',
-
-  '&:hover': {
-    transition: 'all 0.3s ease',
-    background: '$gray800',
-  },
-
-  '@bpHMax': {
-    fontSize: '$xl',
-  },
-
-  '@bp3': {
-    fontSize: '$lg',
-  },
-})
-
 export const EmptyCard = styled(motion.div, {
   width: '100%',
   height: '100%',
