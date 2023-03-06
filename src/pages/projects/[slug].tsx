@@ -3,6 +3,7 @@ import { ProjectDetails } from '@/components/ProjectDetails'
 import { client } from '@/services/client'
 import { gql } from '@apollo/client'
 import { GetStaticPaths, GetStaticProps } from 'next'
+import { useRouter } from 'next/router'
 import React from 'react'
 
 interface ProjectProps {
@@ -27,6 +28,17 @@ interface ProjectsType {
 }
 
 export default function Project({ project }: ProjectProps) {
+  const { isFallback } = useRouter()
+
+  if (isFallback) {
+    return (
+      <>
+        <Head title="Projeto: " />
+        <p>Carregando...</p>
+      </>
+    )
+  }
+
   return (
     <>
       <Head title={`Projeto: ${project.title}`} />
