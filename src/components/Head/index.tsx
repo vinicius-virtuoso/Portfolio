@@ -30,7 +30,7 @@ export const Head = ({ title }: HeadProps) => {
       />
       <meta
         property="og:image"
-        content="https://viniciusvirtuoso.vercel.app/cover.png"
+        content="https://viniciusvirtuoso.vercel.app/cover-1.png"
       />
       <meta property="og:url" content="https://viniciusvirtuoso.vercel.app" />
       <meta property="og:type" content="website" />
