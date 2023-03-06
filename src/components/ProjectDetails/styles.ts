@@ -26,6 +26,20 @@ export const Content = styled('div', {
   overflow: 'auto',
   background: '$gray900',
   paddingBottom: '2rem',
+
+  '&::-webkit-scrollbar': {
+    width: 3,
+    background: '$gray800-opacity',
+    borderRadius: 4,
+  },
+  '&::-webkit-scrollbar-track': {
+    boxShadow: 'inset 0 0 6px rgba(0, 0, 0, 0.3)',
+  },
+
+  '&::-webkit-scrollbar-thumb': {
+    backgroundImage:
+      'linear-gradient(0deg, $gray800, $green500-opacity, $gray800)',
+  },
 })
 
 export const DetailsContainer = styled('div', {
