@@ -5,7 +5,13 @@ interface HeadProps {
 }
 
 export const Head = ({ title }: HeadProps) => {
-  const titleFormatted = title.toString()
+  let titleFormatted = ''
+
+  if (!title) {
+    titleFormatted = ''
+  } else {
+    titleFormatted = title
+  }
 
   return (
     <NextHead>
