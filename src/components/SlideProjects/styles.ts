@@ -23,8 +23,8 @@ export const SlideContainer = styled(motion.div, {
 export const ProjectContainer = styled(motion.div, {
   width: '100%',
 
-  height: '95%',
-  minHeight: 300,
+  height: '100%',
+  minHeight: 480,
 
   display: 'flex',
   flexDirection: 'column',
