@@ -40,17 +40,17 @@ export const ProjectDetails = ({ project }: ProjectDetailsProps) => {
         <DetailsContainer>
           <div>
             <Image
-              src={project.projectImage.url}
-              alt={project.title}
+              src={project?.projectImage.url}
+              alt={project?.title}
               width={700}
               height={600}
             />
           </div>
           <ButtonsGroup>
-            {project.projectPreview ? (
+            {project?.projectPreview ? (
               <LinkButton
                 secondary
-                href={project.projectPreview}
+                href={project?.projectPreview}
                 target="_blank"
               >
                 Ver online
@@ -59,30 +59,30 @@ export const ProjectDetails = ({ project }: ProjectDetailsProps) => {
               <ButtonDisabled disabled>Site indisponível</ButtonDisabled>
             )}
 
-            <LinkButton href={project.githubUrl} target="_blank">
+            <LinkButton href={project?.githubUrl} target="_blank">
               Ir para GitHub
             </LinkButton>
           </ButtonsGroup>
 
           <ContentDetails>
             <div>
-              <h2>{project.title}</h2>
-              <p>{project.description}</p>
+              <h2>{project?.title}</h2>
+              <p>{project?.description}</p>
             </div>
 
             <div>
               <h3>Tecnologias utilizadas:</h3>
               <ul>
-                {project.modelSkills.map((skill) => (
-                  <li key={skill.slug}>{skill.title}</li>
+                {project?.modelSkills.map((skill) => (
+                  <li key={skill?.slug}>{skill?.title}</li>
                 ))}
               </ul>
             </div>
 
-            {project.obsProject && (
+            {project?.obsProject && (
               <div>
                 <h3>Observações:</h3>
-                <p>{project.obsProject}</p>
+                <p>{project?.obsProject}</p>
               </div>
             )}
           </ContentDetails>
