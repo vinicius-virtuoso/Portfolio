@@ -3,7 +3,6 @@ import { HeroContainer, SocialLink, TextContainer } from './styles'
 
 import { motion } from 'framer-motion'
 import { EnvelopeSimple, GithubLogo, LinkedinLogo } from 'phosphor-react'
-import { ButtonCV } from '../ButtonCV'
 
 interface HeroProps {
   personal: {
