@@ -104,7 +104,6 @@ export const Hero = ({ personal }: HeroProps) => {
             </SocialLink>
           ))}
         </motion.ul>
-        <ButtonCV />
       </HeroContainer>
     </>
   )
