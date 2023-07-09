@@ -22,7 +22,7 @@ interface HeroProps {
 
 export const Hero = ({ personal }: HeroProps) => {
   const nameHero = 'Vinicius Virtuoso'.split('')
-  const professionHero = 'Desenvolvedor Web Front-end'.split('')
+  const professionHero = 'Desenvolvedor Web FullStack'.split('')
 
   const socials = [
     {
