@@ -1,6 +1,8 @@
 import { globalCss, keyframes, styled } from '.'
 import { motion } from 'framer-motion'
 
+
+
 export const GlobaStyles = globalCss({
   '*': {
     margin: 0,
