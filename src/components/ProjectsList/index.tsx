@@ -37,7 +37,8 @@ export const ProjectsList = () => {
       query ModelProjects($word: String) {
         modelProjects(
           stage: PUBLISHED
-          first: 999
+          first: 999,
+          orderBy: publishedAt_ASC,
           where: {
             OR: [
               { title_contains: $word }
