@@ -121,7 +121,7 @@ export const getStaticProps: GetStaticProps = async () => {
           subtitle
           description
         }
-        modelProjects(stage: PUBLISHED, first: 4, where: { emphasis: true }) {
+        modelProjects(stage: PUBLISHED,orderBy: publishedAt_DESC, first: 4, where: { emphasis: true }) {
           id
           slug
           title
