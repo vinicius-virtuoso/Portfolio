@@ -38,7 +38,7 @@ export const ProjectsList = () => {
         modelProjects(
           stage: PUBLISHED
           first: 999,
-          orderBy: publishedAt_ASC,
+          orderBy: publishedAt_DESC,
           where: {
             OR: [
               { title_contains: $word }
