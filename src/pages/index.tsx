@@ -148,6 +148,6 @@ export const getStaticProps: GetStaticProps = async () => {
       skills: [...data.modelSkills],
     },
 
-    revalidate: 60,
+    revalidate: 60 * 60 * 24,
   }
 }
