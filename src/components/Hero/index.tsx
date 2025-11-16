@@ -1,46 +1,48 @@
-import React from 'react'
-import { HeroContainer, SocialLink, TextContainer } from './styles'
+import { HeroContainer, SocialLink, TextContainer } from "./styles";
 
-import { motion } from 'framer-motion'
-import { EnvelopeSimple, GithubLogo, LinkedinLogo } from 'phosphor-react'
+import { motion } from "framer-motion";
+import { EnvelopeSimple, GithubLogo, LinkedinLogo } from "phosphor-react";
 
 interface HeroProps {
   personal: {
-    title: string
-    subtitle: string
-    description: string
+    title: string;
+    subtitle: string;
+    description: string;
     socials: {
-      github: string
-      linkedIn: string
-      email: string
-    }
+      github: string;
+      linkedIn: string;
+      email: string;
+    };
     personalImage: {
-      url: string
-    }
-  }
+      url: string;
+    };
+  };
 }
 
 export const Hero = ({ personal }: HeroProps) => {
-  const nameHero = 'Vinícius Virtuoso'.split('')
-  const professionHero = 'Desenvolvedor Web Front-End'.split('')
+  const title = personal.title ?? "Vinícius Virtuoso";
+  const subtitle = personal.subtitle ?? "Desenvolvedor Web";
+
+  const nameHero = title.split("");
+  const professionHero = subtitle.split("");
 
   const socials = [
     {
-      name: 'GitHub',
+      name: "GitHub",
       href: personal.socials.github,
       icon: <GithubLogo />,
     },
     {
-      name: 'LinkedIn',
+      name: "LinkedIn",
       href: personal.socials.linkedIn,
       icon: <LinkedinLogo />,
     },
     {
-      name: 'Email',
+      name: "Email",
       href: personal.socials.email,
       icon: <EnvelopeSimple />,
     },
-  ]
+  ];
 
   const container = {
     hidden: { opacity: 1 },
@@ -51,7 +53,7 @@ export const Hero = ({ personal }: HeroProps) => {
         staggerChildren: 0.1,
       },
     },
-  }
+  };
 
   const item = {
     hidden: { y: -50, opacity: 0 },
@@ -59,14 +61,14 @@ export const Hero = ({ personal }: HeroProps) => {
       y: 0,
       opacity: 1,
     },
-  }
+  };
   const item2 = {
     hidden: { y: 50, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
     },
-  }
+  };
 
   return (
     <>
@@ -75,14 +77,14 @@ export const Hero = ({ personal }: HeroProps) => {
           <motion.h1 initial="hidden" animate="visible" variants={container}>
             {nameHero.map((word, index) => (
               <motion.span key={index} variants={item}>
-                {word === ' ' ? '\u00A0' : word}
+                {word === " " ? "\u00A0" : word}
               </motion.span>
             ))}
           </motion.h1>
           <motion.p initial="hidden" animate="visible" variants={container}>
             {professionHero.map((word, index) => (
               <motion.span key={index} variants={item2}>
-                {word === ' ' ? '\u00A0' : word}
+                {word === " " ? "\u00A0" : word}
               </motion.span>
             ))}
           </motion.p>
@@ -105,5 +107,5 @@ export const Hero = ({ personal }: HeroProps) => {
         </motion.ul>
       </HeroContainer>
     </>
-  )
-}
+  );
+};

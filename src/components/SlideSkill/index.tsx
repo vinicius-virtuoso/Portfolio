@@ -1,36 +1,35 @@
-import { useRef, useState } from 'react'
-import { CardSkill, WrapperSlide } from './styles'
+import { CardSkill, WrapperSlide } from "./styles";
 
 // Import Swiper React components
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { Swiper } from "swiper/react";
 
 // Import Swiper styles
-import 'swiper/css'
-import 'swiper/css/pagination'
+import "swiper/css";
+import "swiper/css/pagination";
 
-import { Autoplay } from 'swiper'
-import Image from 'next/image'
+import Image from "next/image";
+import { Autoplay } from "swiper";
 
 interface SlideSkillProps {
-  direction?: 'l' | 'r'
+  direction?: "l" | "r";
   skills: {
-    id: string
-    title: string
-    slug: string
-    description: string
+    id: string;
+    title: string;
+    slug: string;
+    description: string;
     imageSkill: {
-      url: string
-    }
-  }[]
-  perViewQuant: number
+      url: string;
+    };
+  }[];
+  perViewQuant: number;
 }
 
 export const SlideSkill = ({
-  direction = 'r',
+  direction = "r",
   skills,
   perViewQuant = 1,
 }: SlideSkillProps) => {
-  const verifyDirection = direction === 'l' ? true : false
+  const verifyDirection = direction === "l" ? true : false;
 
   return (
     <WrapperSlide>
@@ -58,5 +57,5 @@ export const SlideSkill = ({
         ))}
       </Swiper>
     </WrapperSlide>
-  )
-}
+  );
+};

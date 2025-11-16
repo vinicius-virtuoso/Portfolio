@@ -1,69 +1,69 @@
-import { Hero } from '@/components/Hero'
-import { SlideProjects } from '@/components/SlideProjects'
-import { client } from '@/services/client'
-import { WarperSections } from '@/styles/global'
-import { gql } from '@apollo/client'
-import { GetStaticProps } from 'next'
-import { useEffect, useRef } from 'react'
-import { useNavigationLinks } from '@/context/ActiveContext'
-import { ListSkills } from '@/components/ListSkills'
-import { AboutMe } from '@/components/AboutMe'
-import { Head } from '@/components/Head'
+import { AboutMe } from "@/components/AboutMe";
+import { Head } from "@/components/Head";
+import { Hero } from "@/components/Hero";
+import { ListSkills } from "@/components/ListSkills";
+import { SlideProjects } from "@/components/SlideProjects";
+import { useNavigationLinks } from "@/context/ActiveContext";
+import { client } from "@/services/client";
+import { WarperSections } from "@/styles/global";
+import { gql } from "@apollo/client";
+import { GetStaticProps } from "next";
+import { useEffect, useRef } from "react";
 
 interface HomeProps {
-  personal: PersonalType[]
-  projects: ProjectsType[]
-  skills: SkillType[]
+  personal: PersonalType[];
+  projects: ProjectsType[];
+  skills: SkillType[];
 }
 interface PersonalType {
-  title: string
-  subtitle: string
-  description: string
+  title: string;
+  subtitle: string;
+  description: string;
   socials: {
-    github: string
-    linkedIn: string
-    email: string
-  }
+    github: string;
+    linkedIn: string;
+    email: string;
+  };
   personalImage: {
-    url: string
-  }
+    url: string;
+  };
 }
 
 interface ProjectsType {
-  id: string
-  title: string
-  description: string
-  slug: string
+  id: string;
+  title: string;
+  description: string;
+  slug: string;
   projectImage: {
-    url: string
-  }
+    url: string;
+  };
 }
 
 interface SkillType {
-  id: string
-  title: string
-  slug: string
-  description: string
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
   imageSkill: {
-    url: string
-  }
+    url: string;
+  };
 }
 
 export default function Home({ personal, projects, skills }: HomeProps) {
-  const { handleScrollActiveLink } = useNavigationLinks()
-  const heroRef = useRef<HTMLElement>(null)
-  const projectsRef = useRef<HTMLElement>(null)
-  const skillsRef = useRef<HTMLElement>(null)
-  const aboutMeRef = useRef<HTMLElement>(null)
+  const { handleScrollActiveLink } = useNavigationLinks();
+  const heroRef = useRef<HTMLElement>(null);
+  const projectsRef = useRef<HTMLElement>(null);
+  const skillsRef = useRef<HTMLElement>(null);
+  const aboutMeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const options = {
       threshold: 0.6,
-    }
+    };
     const intersectionsSections = new IntersectionObserver(([entry]) => {
-      handleScrollActiveLink('')
-      handleScrollActiveLink(entry.target.id)
-    }, options)
+      handleScrollActiveLink("");
+      handleScrollActiveLink(entry.target.id);
+    }, options);
 
     if (
       heroRef.current &&
@@ -71,17 +71,17 @@ export default function Home({ personal, projects, skills }: HomeProps) {
       skillsRef.current &&
       aboutMeRef.current
     ) {
-      intersectionsSections.observe(heroRef.current)
-      intersectionsSections.observe(projectsRef.current)
-      intersectionsSections.observe(skillsRef.current)
-      intersectionsSections.observe(aboutMeRef.current)
+      intersectionsSections.observe(heroRef.current);
+      intersectionsSections.observe(projectsRef.current);
+      intersectionsSections.observe(skillsRef.current);
+      intersectionsSections.observe(aboutMeRef.current);
     }
 
     return () => {
-      intersectionsSections.disconnect()
-    }
+      intersectionsSections.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, []);
 
   return (
     <>
@@ -101,14 +101,14 @@ export default function Home({ personal, projects, skills }: HomeProps) {
         </section>
       </WarperSections>
     </>
-  )
+  );
 }
 
 export const getStaticProps: GetStaticProps = async () => {
   const { data } = await client.query<{
-    modelPersonals: PersonalType[]
-    modelProjects: ProjectsType[]
-    modelSkills: SkillType[]
+    modelPersonals: PersonalType[];
+    modelProjects: ProjectsType[];
+    modelSkills: SkillType[];
   }>({
     query: gql`
       query {
@@ -121,7 +121,12 @@ export const getStaticProps: GetStaticProps = async () => {
           subtitle
           description
         }
-        modelProjects(stage: PUBLISHED,orderBy: publishedAt_DESC, first: 4, where: { emphasis: true }) {
+        modelProjects(
+          stage: PUBLISHED
+          orderBy: publishedAt_DESC
+          first: 4
+          where: { emphasis: true }
+        ) {
           id
           slug
           title
@@ -139,7 +144,7 @@ export const getStaticProps: GetStaticProps = async () => {
         }
       }
     `,
-  })
+  });
 
   return {
     props: {
@@ -149,5 +154,5 @@ export const getStaticProps: GetStaticProps = async () => {
     },
 
     revalidate: 60 * 60 * 24,
-  }
-}
+  };
+};

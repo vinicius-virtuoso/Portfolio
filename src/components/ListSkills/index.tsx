@@ -1,24 +1,22 @@
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion";
 
-import { SectionTitle } from '../SectionTitle'
-import { CardSkill, FlexContainer, SkillsContainer } from './styles'
+import { SectionTitle } from "../SectionTitle";
+import { FlexContainer, SkillsContainer } from "./styles";
 
-import { useKeenSlider } from 'keen-slider/react'
-import 'keen-slider/keen-slider.min.css'
+import "keen-slider/keen-slider.min.css";
 
-import Image from 'next/image'
-import { SlideSkill } from '../SlideSkill'
+import { SlideSkill } from "../SlideSkill";
 
 interface ListSkillsProps {
   skills: {
-    id: string
-    title: string
-    slug: string
-    description: string
+    id: string;
+    title: string;
+    slug: string;
+    description: string;
     imageSkill: {
-      url: string
-    }
-  }[]
+      url: string;
+    };
+  }[];
 }
 
 export const ListSkills = ({ skills }: ListSkillsProps) => {
@@ -31,7 +29,7 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
         staggerChildren: 0.1,
       },
     },
-  }
+  };
 
   const item = {
     hidden: { x: -50, opacity: 0 },
@@ -39,7 +37,7 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
       x: 0,
       opacity: 1,
     },
-  }
+  };
 
   return (
     <SkillsContainer>
@@ -83,5 +81,5 @@ export const ListSkills = ({ skills }: ListSkillsProps) => {
         </motion.div>
       </FlexContainer>
     </SkillsContainer>
-  )
-}
+  );
+};
