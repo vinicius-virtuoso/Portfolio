@@ -1,38 +1,26 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# vinicius.os
 
-## Getting Started
+Portfólio de Vinicius Virtuoso, desenvolvedor front-end. No computador, é uma área de trabalho com janelas arrastáveis: o README abre sozinho e cada projeto abre na própria janela (com URL real em `/projects/<slug>`). No celular, o README ocupa a tela inteira.
 
-First, run the development server:
+## Rodando
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # testes de src/lib (node --test)
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Conteúdo (Hygraph)
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+Os dados vêm do Hygraph pela variável `NEXT_PUBLIC_GRAPH_API_URL` (crie um `.env.local` com ela). Sem a variável, o site usa as fixtures de `src/lib/fixtures.ts`, o que basta para desenvolver.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+As páginas usam ISR (revalida a cada 24h), e projetos novos são gerados na primeira visita.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Estrutura
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `src/lib/content.ts`: busca e formata o conteúdo.
+- `src/lib/windows.ts`: lógica pura do gerenciador de janelas (testada).
+- `src/components/Desktop`: área de trabalho, janelas e sincronia com a URL (`?abrir=sobre`, `/projects/<slug>`).
+- `src/components/Readme`: o README (janela no desktop, página inteira no celular).
