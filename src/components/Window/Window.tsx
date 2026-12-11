@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode, type PointerEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent, type KeyboardEvent } from "react";
 import type { Win } from "@/lib/windows";
 import styles from "./Window.module.css";
 
@@ -28,6 +28,19 @@ export function Window({ win, title, closable, height, autoFocus, className = ""
     if (autoFocus) ref.current?.focus({ preventScroll: true });
     return () => cancelAnimationFrame(id);
   }, [autoFocus]);
+
+  // give focus back to where it came from when a focused window goes away
+  useLayoutEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const node = ref.current;
+    return () => {
+      if (!node?.contains(document.activeElement)) return;
+      const back = opener?.isConnected && !node.contains(opener) ? opener : [...document.querySelectorAll<HTMLElement>("[role=dialog]")]
+        .filter((d) => d !== node)
+        .sort((x, y) => Number(y.style.zIndex) - Number(x.style.zIndex))[0];
+      back?.focus({ preventScroll: true });
+    };
+  }, []);
 
   const close = () => {
     if (!closable || state === "closing") return;

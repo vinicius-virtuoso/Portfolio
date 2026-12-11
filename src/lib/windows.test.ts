@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { emptyDesk, openWin, focusWin, closeWin, moveWin, clampAll, topProject, parseAbrir } from "./windows.ts";
+import { emptyDesk, openWin, focusWin, closeWin, moveWin, clampAll, topProject, parseAbrir, afterPop } from "./windows.ts";
 
 test("opening a window twice keeps one window and raises it", () => {
   const a = openWin(emptyDesk, "sobre", 10, 50, 400);
@@ -46,4 +46,24 @@ test("parseAbrir accepts only known fixed windows", () => {
   assert.equal(parseAbrir("xyz"), null);
   assert.equal(parseAbrir(["sobre"]), null);
   assert.equal(parseAbrir(undefined), null);
+});
+
+test("afterPop: a close done through history.back never reopens a closed window", () => {
+  const ab = openWin(openWin(emptyDesk, "p:a", 0, 40, 500), "p:b", 0, 40, 500);
+  // close A (not on top): back lands on A's entry, which is rewritten to B
+  assert.deepEqual(afterPop(ab, "a", "p:a"), { close: ["p:a"], open: null, url: "/projects/b" });
+  // then close B: back lands on "/"
+  const b = closeWin(ab, "p:a");
+  assert.deepEqual(afterPop(b, null, "p:b"), { close: ["p:b"], open: null, url: "/" });
+});
+
+test("afterPop: browser Back/Forward follows the URL", () => {
+  const ab = openWin(openWin(emptyDesk, "p:a", 0, 40, 500), "p:b", 0, 40, 500);
+  assert.deepEqual(afterPop(ab, "a", null), { close: ["p:b"], open: "p:a", url: null });
+  // back to "/" means no project: every project window closes
+  assert.deepEqual(afterPop(ab, null, null), { close: ["p:a", "p:b"], open: null, url: null });
+  const a = openWin(emptyDesk, "p:a", 0, 40, 500);
+  assert.deepEqual(afterPop(a, "a", null), { close: [], open: null, url: null });
+  assert.deepEqual(afterPop(a, null, null), { close: ["p:a"], open: null, url: null });
+  assert.deepEqual(afterPop(emptyDesk, "a", null), { close: [], open: "p:a", url: null });
 });
