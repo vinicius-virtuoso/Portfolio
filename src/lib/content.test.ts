@@ -47,3 +47,22 @@ test("home features at most four projects and has details for every project", as
   assert.ok(home.featured.length <= 4);
   assert.equal(home.details.length, home.projects.length);
 });
+
+test("a 429 from Hygraph is retried instead of failing the build", async () => {
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = (async () => {
+    calls += 1;
+    if (calls === 1) return new Response("", { status: 429, headers: { "Retry-After": "0" } });
+    return Response.json({ data: { modelProjects: [{ slug: "x", title: "X" }] } });
+  }) as typeof fetch;
+  process.env.NEXT_PUBLIC_GRAPH_API_URL = "https://hygraph.test";
+  try {
+    const p = await getProject("x");
+    assert.equal(p?.slug, "x");
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.NEXT_PUBLIC_GRAPH_API_URL;
+  }
+});

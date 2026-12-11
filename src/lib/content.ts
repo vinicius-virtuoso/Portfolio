@@ -44,12 +44,22 @@ const PROJECT_FIELDS = `
 // shortcut: fixtures quando NEXT_PUBLIC_GRAPH_API_URL falta; remover se o .env sempre existir
 const noApiUrl = () => !process.env.NEXT_PUBLIC_GRAPH_API_URL;
 
+const MAX_TRIES = 5;
+
 async function query<T>(gql: string, variables?: Record<string, unknown>): Promise<T> {
-  const res = await fetch(process.env.NEXT_PUBLIC_GRAPH_API_URL as string, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query: gql, variables }),
-  });
+  let res: Response;
+  // the build prerenders every project at once and Hygraph rate-limits (429): wait and retry
+  for (let attempt = 1; ; attempt++) {
+    res = await fetch(process.env.NEXT_PUBLIC_GRAPH_API_URL as string, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: gql, variables }),
+    });
+    if (res.status !== 429 || attempt === MAX_TRIES) break;
+    const retryAfter = Number(res.headers.get("Retry-After"));
+    const wait = Number.isFinite(retryAfter) && res.headers.has("Retry-After") ? retryAfter * 1000 : 500 * 2 ** attempt;
+    await new Promise((r) => setTimeout(r, wait));
+  }
   if (!res.ok) throw new Error(`Hygraph respondeu ${res.status}`);
   const json = await res.json();
   if (json.errors?.length) throw new Error(`Hygraph: ${json.errors[0].message}`);
