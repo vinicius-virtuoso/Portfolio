@@ -33,7 +33,7 @@
 
 ---
 
-### Tarefa 1: Camada de dados (Hygraph via `fetch`, com fixtures)
+### Task 1 (Tarefa 1): Camada de dados (Hygraph via `fetch`, com fixtures)
 
 **Arquivos:**
 - Criar: `src/lib/content.ts`, `src/lib/fixtures.ts`
@@ -79,7 +79,7 @@
 
 ---
 
-### Tarefa 2: Lógica das janelas (pura)
+### Task 2 (Tarefa 2): Lógica das janelas (pura)
 
 **Arquivos:**
 - Criar: `src/lib/windows.ts`
@@ -122,7 +122,7 @@
 
 ---
 
-### Tarefa 3: Fundação (atualização, limpeza, tema, rotas)
+### Task 3 (Tarefa 3): Fundação (atualização, limpeza, tema, rotas)
 
 **Arquivos:**
 - Modificar: `package.json`, `next.config.js`, `src/pages/_app.tsx`, `src/pages/_document.tsx`, `.eslintrc.json` → `eslint.config.mjs`
@@ -142,7 +142,7 @@
 
 ---
 
-### Tarefa 4: Componente `Readme` (conteúdo principal)
+### Task 4 (Tarefa 4): Componente `Readme` (conteúdo principal)
 
 **Arquivos:**
 - Criar: `src/components/Readme/Readme.tsx`, `Readme.module.css`, `src/components/Typed/Typed.tsx`, `src/components/Button/Button.module.css`
@@ -167,7 +167,7 @@
 
 ---
 
-### Tarefa 5: Projeto (`ProjectReadme`), `/projects` e `/projects/[slug]`
+### Task 5 (Tarefa 5): Projeto (`ProjectReadme`), `/projects` e `/projects/[slug]`
 
 **Arquivos:**
 - Criar: `src/components/ProjectReadme/ProjectReadme.tsx`, `ProjectReadme.module.css`, `src/components/Seo/Seo.tsx`
@@ -192,7 +192,7 @@
 
 ---
 
-### Tarefa 6: Área de trabalho (desktop)
+### Task 6 (Tarefa 6): Área de trabalho (desktop)
 
 **Arquivos:**
 - Criar: `src/components/Desktop/Desktop.tsx`, `Desktop.module.css`, `src/components/Window/Window.tsx`, `Window.module.css`, `src/components/Menubar/Menubar.tsx`, `Menubar.module.css`, `src/components/DesktopIcons/DesktopIcons.tsx`, `src/components/icons.tsx` (SVGs de pasta, documento, envelope e imagem)
@@ -235,7 +235,7 @@
 
 ---
 
-### Tarefa 7: Verificação final
+### Task 7 (Tarefa 7): Verificação final
 
 - [ ] **Passo 1:** `npm test && npm run lint && npm run build`. Esperado: tudo sem erro e sem warning de hidratação no `npm start`.
 - [ ] **Passo 2:** Lighthouse (DevTools) na home e numa página de projeto, em modo mobile. Esperado: Acessibilidade ≥ 95 e SEO ≥ 95. Anotar o Desempenho.
