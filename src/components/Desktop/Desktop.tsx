@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import {
-  clampAll, closeWin, emptyDesk, focusWin, moveWin, openWin, parseAbrir, topProject,
+  afterPop, clampAll, closeWin, emptyDesk, focusWin, moveWin, openWin, parseAbrir, projectUrl, topProject,
   type Desk, type FixedId, type Viewport, type WinId,
 } from "@/lib/windows";
 import { emailFromMailto, type Personal, type Project, type ProjectSummary } from "@/lib/content";
@@ -30,7 +30,6 @@ function reducer(d: Desk, a: Action): Desk {
 }
 
 const README_W = 820;
-const projectUrl = (slug: string) => `/projects/${slug}`;
 const slugFromPath = (path: string) => path.match(/^\/projects\/([^/]+)\/?$/)?.[1] ?? null;
 
 function layout(id: WinId, vp: Viewport, n = 0): { x: number; y: number; w: number } {
@@ -74,9 +73,12 @@ export function Desktop({ personal, featured, details }: Props) {
     else history.pushState({ win: id }, "", projectUrl(slug));
   }, [open]);
 
+  const closingRef = useRef<WinId | null>(null);
   const close = useCallback((id: WinId) => {
-    if (id.startsWith("p:") && history.state?.win === id) {
-      history.back(); // popstate closes it, so Back and close stay in step
+    // every project close consumes one history entry, so Back never revives it
+    if (id.startsWith("p:") && String(history.state?.win ?? "").startsWith("p:")) {
+      closingRef.current = id;
+      history.back();
       return;
     }
     dispatch({ type: "close", id });
@@ -84,6 +86,14 @@ export function Desktop({ personal, featured, details }: Props) {
       const next = topProject(closeWin(deskRef.current, id));
       history.replaceState(next ? { win: `p:${next}` } : history.state, "", next ? projectUrl(next) : "/");
     }
+  }, []);
+
+  const focus = useCallback((id: WinId) => {
+    const d = deskRef.current;
+    if (d.wins.find((w) => w.id === id)?.z === d.topZ) return;
+    dispatch({ type: "focus", id });
+    // the URL follows the project window in front
+    if (id.startsWith("p:")) history.replaceState({ win: id }, "", projectUrl(id.slice(2)));
   }, []);
 
   // viewport + boot sequence
@@ -114,10 +124,14 @@ export function Desktop({ personal, featured, details }: Props) {
   // browser Back/Forward: follow the URL
   useEffect(() => {
     const onPop = () => {
-      const slug = slugFromPath(location.pathname);
-      const top = topProject(deskRef.current);
-      if (top && top !== slug) dispatch({ type: "close", id: `p:${top}` });
-      if (slug && slug !== top) open(`p:${slug}`);
+      const r = afterPop(deskRef.current, slugFromPath(location.pathname), closingRef.current);
+      closingRef.current = null;
+      r.close.forEach((id) => dispatch({ type: "close", id }));
+      if (r.open) open(r.open);
+      if (r.url) {
+        const next = slugFromPath(r.url);
+        history.replaceState(next ? { win: `p:${next}` } : history.state?.win ? null : history.state, "", r.url); // keep Next's own state on "/"
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -199,7 +213,7 @@ export function Desktop({ personal, featured, details }: Props) {
             closable={closable}
             height={win.id === "readme" ? Math.min(600, vp.h - 90) : undefined}
             autoFocus={win.id !== "readme" && !win.id.startsWith("s:")}
-            onFocus={() => { if (deskRef.current.wins.find((w) => w.id === win.id)?.z !== deskRef.current.topZ) dispatch({ type: "focus", id: win.id }); }}
+            onFocus={() => focus(win.id)}
             onClose={() => close(win.id)}
             onMove={(x, y) => dispatch({ type: "move", id: win.id, x, y, vp: vpRef.current })}
           >

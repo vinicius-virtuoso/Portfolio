@@ -51,3 +51,25 @@ export function topProject(d: Desk): string | null {
 export function parseAbrir(q: unknown): FixedId | null {
   return typeof q === "string" && (FIXED as readonly string[]).includes(q) ? (q as FixedId) : null;
 }
+
+export const projectUrl = (slug: string) => `/projects/${slug}`;
+
+/**
+ * What to do after a popstate. `closing` is the project window whose red dot
+ * triggered history.back(): close just it and point the landed entry at the
+ * new top window. Otherwise it was the browser's Back/Forward: follow the URL.
+ */
+export function afterPop(d: Desk, slug: string | null, closing: WinId | null): { close: WinId[]; open: WinId | null; url: string | null } {
+  if (closing) {
+    const next = topProject(closeWin(d, closing));
+    return { close: [closing], open: null, url: next ? projectUrl(next) : "/" };
+  }
+  const top = topProject(d);
+  const projects = d.wins.filter((w) => w.id.startsWith("p:")).map((w) => w.id);
+  return {
+    // "/" means no project at all; a project URL replaces only the window in front
+    close: slug ? (top && top !== slug ? [`p:${top}`] : []) : projects,
+    open: slug && slug !== top ? `p:${slug}` : null,
+    url: null,
+  };
+}
