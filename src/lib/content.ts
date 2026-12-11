@@ -42,7 +42,7 @@ const PROJECT_FIELDS = `
 `;
 
 // shortcut: fixtures quando NEXT_PUBLIC_GRAPH_API_URL falta; remover se o .env sempre existir
-const useFixtures = () => !process.env.NEXT_PUBLIC_GRAPH_API_URL;
+const noApiUrl = () => !process.env.NEXT_PUBLIC_GRAPH_API_URL;
 
 async function query<T>(gql: string, variables?: Record<string, unknown>): Promise<T> {
   const res = await fetch(process.env.NEXT_PUBLIC_GRAPH_API_URL as string, {
@@ -64,7 +64,7 @@ export async function getAllProjects(): Promise<ProjectSummary[]> {
 }
 
 async function getAllDetails(): Promise<Project[]> {
-  if (useFixtures()) return fixtures.projects;
+  if (noApiUrl()) return fixtures.projects;
   const data = await query<{ modelProjects: Project[] }>(
     `query { modelProjects(stage: PUBLISHED, first: 999, orderBy: publishedAt_DESC) { ${PROJECT_FIELDS} } }`
   );
@@ -72,7 +72,7 @@ async function getAllDetails(): Promise<Project[]> {
 }
 
 export async function getHome(): Promise<{ personal: Personal; featured: ProjectSummary[]; projects: ProjectSummary[]; details: Project[] }> {
-  if (useFixtures()) {
+  if (noApiUrl()) {
     const details = fixtures.projects;
     return { personal: fixtures.personal, featured: details.slice(0, 4).map(toSummary), projects: details.map(toSummary), details };
   }
@@ -93,7 +93,7 @@ export async function getHome(): Promise<{ personal: Personal; featured: Project
 }
 
 export async function getProject(slug: string): Promise<Project | null> {
-  if (useFixtures()) return fixtures.projects.find((p) => p.slug === slug) ?? null;
+  if (noApiUrl()) return fixtures.projects.find((p) => p.slug === slug) ?? null;
   const data = await query<{ modelProjects: Project[] }>(
     `query ($slug: String) { modelProjects(where: { slug: $slug }) { ${PROJECT_FIELDS} } }`,
     { slug }
