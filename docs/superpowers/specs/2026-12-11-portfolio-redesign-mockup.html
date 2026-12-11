@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="grafite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção 1 escura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#d9d2c3; --dot:#c9c0ae; --paper:#fffdf8; --side:#faf6ec; --bar:#ece6d9; --line:#c8bfac; --edge:#8f8673;
+    --ink:#24221d; --muted:#7a7262; --faint:#9a917f; --accent:#0b7a4b; --accent-l:#7fd8a8;
+    --e:cubic-bezier(.22,1,.36,1); --bounce:cubic-bezier(.34,1.36,.64,1);
+  }
+
+  :root{--btnbg:#fff;--on-accent:#fff;--accent-d:#085c38;--cmdbg:#24221d;--shadow:rgba(60,50,30,.45);--shadow2:rgba(60,50,30,.55);
+    --menubar:#f3efe6;--menuline:#b9b09d;--hover2:#e3dccd;--soft:#5d5546;--note:#f6e7a8;--hover:#efe8d8;--muted2:#6b6457;--rule:#e8e2d4;
+    --text2:#3e3a31;--badgek:#4a463d;--hash:#c3b9a3;--rule2:#f0ebe0;--rowhover:#f6f1e4;--tagline:#d9d1bf;--text3:#4a4335;--iconhover:rgba(255,255,255,.45)}
+  [data-theme="grafite"]{
+    --desk:#161513;--dot:#2a2723;--paper:#1f1d1a;--side:#1a1816;--bar:#272521;--line:#36332e;--edge:#0a0908;
+    --ink:#ece6d9;--muted:#a39b8a;--faint:#7d7667;--accent:#7fd8a8;--accent-l:#7fd8a8;--accent-d:#4e9f76;--on-accent:#0d2419;
+    --btnbg:#2a2824;--cmdbg:#0f0e0c;--shadow:rgba(0,0,0,.6);--shadow2:rgba(0,0,0,.75);
+    --menubar:#12110f;--menuline:#2a2824;--hover2:#26241f;--soft:#a39b8a;--note:#d9c46a;--hover:#2a2824;--muted2:#a39b8a;--rule:#2e2b27;
+    --text2:#d6cfbf;--badgek:#3a3731;--hash:#5a554b;--rule2:#2a2824;--rowhover:#26241f;--tagline:#3a3731;--text3:#c9c1b0;--iconhover:rgba(255,255,255,.06)}
+  [data-theme="noite"]{
+    --desk:#0d1218;--dot:#1b232c;--paper:#141a21;--side:#11171d;--bar:#1b232c;--line:#28323d;--edge:#04070a;
+    --ink:#e6edf3;--muted:#8b98a5;--faint:#6b7785;--accent:#f0b429;--accent-l:#f0b429;--accent-d:#b8860b;--on-accent:#1f1603;
+    --btnbg:#1b232c;--cmdbg:#080b0f;--shadow:rgba(0,0,0,.6);--shadow2:rgba(0,0,0,.75);
+    --menubar:#0a0e13;--menuline:#1b232c;--hover2:#1b232c;--soft:#8b98a5;--note:#f0b429;--hover:#1e2832;--muted2:#8b98a5;--rule:#222c36;
+    --text2:#cdd6df;--badgek:#2a3542;--hash:#3d4a58;--rule2:#1c252e;--rowhover:#1a222b;--tagline:#2a3542;--text3:#b8c3cd;--iconhover:rgba(255,255,255,.05)}
+  body,.win,.tb,.readme aside,.menubar,.file,tr,.btn,.icons .ic{transition-property:background-color,color,border-color,box-shadow,transform,opacity;transition-duration:.35s}
+  .themebtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--menuline)!important;border-radius:999px!important;padding:3px 10px!important}
+  .themebtn i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:"IBM Plex Mono",monospace;color:var(--ink);background:var(--desk);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .ul{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;transition:background-size .35s var(--e);padding-bottom:1px}
+  .ul:hover{background-size:100% 1px}
+
+  /* menubar */
+  .menubar{position:fixed;inset:0 0 auto 0;height:32px;background:var(--menubar);border-bottom:1px solid var(--menuline);display:flex;align-items:center;gap:4px;padding:0 10px;font-size:12px;z-index:900}
+  .menubar b{font-weight:600;margin-right:10px}
+  .menubar button{padding:4px 10px;border-radius:5px;transition:background .15s}
+  .menubar button:hover{background:var(--hover2)}
+  .menubar .r{margin-left:auto;display:flex;gap:16px;align-items:center;color:var(--soft)}
+  .menubar .st{display:inline-flex;align-items:center;gap:6px}
+  .menubar .st i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  /* desktop icons */
+  .icons{position:fixed;right:22px;top:56px;display:grid;gap:10px;justify-items:center;font-size:11px;z-index:1}
+  .icons button{display:grid;justify-items:center;gap:5px;padding:8px 6px;border-radius:6px;width:84px;transition:background .15s}
+  .icons button:hover{background:var(--iconhover)}
+  .icons button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .icons .ic{width:42px;height:42px;border-radius:9px;background:var(--paper);border:1px solid var(--edge);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 0 var(--edge);transition:transform .2s var(--bounce)}
+  .icons button:hover .ic{transform:translateY(-3px)}
+  .note{position:fixed;left:40px;bottom:36px;font-size:12px;color:#3a3324;background:var(--note);padding:12px 14px;transform:rotate(-2deg);box-shadow:0 6px 14px -8px rgba(0,0,0,.4);transition:transform .3s var(--bounce)}
+  .note:hover{transform:rotate(1deg) scale(1.03)}
+
+  /* windows */
+  .win{position:absolute;background:var(--paper);border:1px solid var(--edge);border-radius:9px;box-shadow:0 2px 0 var(--edge),0 18px 40px -16px var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+       transform:scale(.94);opacity:0;transition:transform .45s var(--bounce),opacity .25s,box-shadow .2s}
+  .win.open{transform:none;opacity:1}
+  .win.closing{transform:scale(.96);opacity:0;transition:transform .15s var(--e),opacity .15s}
+  .win.drag{box-shadow:0 2px 0 var(--edge),0 30px 60px -16px var(--shadow2);transition:box-shadow .2s}
+  .tb{height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12px;cursor:grab;user-select:none;touch-action:none}
+  .win.drag .tb{cursor:grabbing}
+  .tb .dots{display:flex;gap:7px}
+  .tb .dots button{width:12px;height:12px;border-radius:50%;background:#e2725b;display:grid;place-items:center;font-size:9px;line-height:1;color:transparent;transition:color .15s}
+  .tb .dots button+button{background:#e8b84a} .tb .dots button+button+button{background:#6ab47a}
+  .tb .dots:hover button{color:rgba(0,0,0,.55)}
+  .tb .title{margin-left:6px;color:var(--soft)}
+  .content{overflow:auto;flex:1}
+
+  /* README window (F inside E) */
+  .readme{display:grid;grid-template-columns:200px 1fr;height:100%}
+  .readme aside{border-right:1px solid var(--rule);padding:18px 14px;font-size:12.5px;background:var(--side)}
+  .readme aside h4{font-size:10.5px;color:var(--faint);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px 8px}
+  .readme aside .grp{margin-bottom:18px}
+  .file{display:block;width:100%;text-align:left;padding:5px 8px;border-radius:4px;color:var(--muted2);transition:background .15s,color .15s}
+  .file:hover{background:var(--hover);color:var(--ink)}
+  .file.act{background:var(--ink);color:var(--paper)}
+  .readme main{padding:26px 36px 30px;position:relative}
+  .crumb{font-size:11.5px;color:var(--faint)}
+  .readme h1{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:40px;letter-spacing:-.03em;margin-top:14px;display:flex;align-items:center;gap:14px}
+  .readme h1 img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+  .typed{font-size:14.5px;margin-top:14px;color:var(--text2);min-height:1.6em}
+  .typed::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--accent)}
+  .typed.done::after{animation-duration:1.2s}
+  @keyframes blink{50%{opacity:0}}
+  .badges{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .badges span{font-size:11px;border-radius:4px;overflow:hidden;display:inline-flex}
+  .badges i{font-style:normal;background:var(--badgek);color:#fff;padding:2px 6px}
+  .badges b{font-weight:500;padding:2px 6px;background:var(--accent);color:var(--on-accent)}
+  .readme h2{font-family:"Inter Tight",sans-serif;font-size:18px;font-weight:600;margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+  .readme h2::before{content:"## ";color:var(--hash);font-family:"IBM Plex Mono",monospace;font-weight:400}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td{padding:9px 8px;border-bottom:1px solid var(--rule2)}
+  tr{cursor:pointer;transition:background .15s}
+  tr:hover{background:var(--rowhover)}
+  td:first-child{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:14.5px}
+  td.t{color:var(--muted)}
+  td.l{text-align:right;white-space:nowrap;color:var(--accent)}
+  td.l span{display:inline-block;transition:transform .3s var(--e)}
+  tr:hover td.l span{transform:translateX(3px)}
+  .cmd{margin-top:20px;display:flex;align-items:center;gap:10px;font-size:12.5px;background:var(--cmdbg);color:#e9e3d3;border-radius:6px;padding:11px 14px;width:100%;text-align:left;transition:transform .15s}
+  .cmd:active{transform:scale(.99)}
+  .cmd b{color:var(--accent-l);font-weight:500}
+  .cmd kbd{margin-left:auto;font-family:inherit;font-size:10.5px;border:1px solid #57524a;border-radius:4px;padding:2px 6px;color:#b9b2a2}
+  .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .btn{font-size:12px;border:1px solid var(--edge);border-radius:6px;padding:7px 12px;background:var(--btnbg);box-shadow:0 2px 0 var(--edge);transition:transform .1s,box-shadow .1s,background .15s,color .15s;display:inline-block}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn:active{transform:translateY(2px);box-shadow:none}
+  .btn.p{background:var(--accent);color:var(--on-accent);border-color:var(--accent-d);box-shadow:0 2px 0 var(--accent-d)}
+
+  /* screenshot + photo windows */
+  .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+
+  /* project window */
+  .proj .content{padding:0}
+  .proj .hero img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
+  .proj .body{padding:20px 24px 24px}
+  .proj h3{font-family:"Inter Tight",sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em}
+  .proj p{font-size:13px;line-height:1.65;color:var(--text3);margin-top:10px}
+  .proj h4{font-family:"Inter Tight",sans-serif;font-size:14px;margin-top:18px}
+  .proj h4::before{content:"### ";color:var(--hash);font-family:"IBM Plex Mono",monospace;font-weight:400}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .tags span{font-size:11px;border:1px solid var(--tagline);border-radius:4px;padding:2px 7px;background:var(--btnbg)}
+
+  /* mobile: the desktop folds into the README, full screen */
+  @media (max-width:760px){
+    body{overflow:auto;background:var(--paper)}
+    .menubar{position:sticky}
+    .menubar .r .clock,.menubar>button{display:none}
+    .icons,.note,.win:not(.main){display:none}
+    .win.main{position:static;width:auto!important;height:auto!important;border:0;border-radius:0;box-shadow:none;transform:none;opacity:1}
+    .win.main .tb{display:none}
+    .readme{display:block}
+    .readme aside{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-right:0;border-bottom:1px solid var(--rule);position:sticky;top:32px;z-index:5}
+    .readme aside h4,.readme aside .grp:last-child{display:none}
+    .readme aside .grp{display:flex;gap:6px;margin:0}
+    .file{white-space:nowrap;width:auto}
+    .readme main{padding:22px 18px 40px}
+    .readme h1{font-size:32px}
+    td.t:nth-child(3){display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .win,.win.closing{transition:none!important}
+    .typed::after{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="menubar" role="navigation" aria-label="Principal">
+  <b>● vinicius.os</b>
+  <button data-open="readme">README</button><button data-open="projetos">Projetos</button><button data-open="sobre">Sobre</button><button data-open="contato">Contato</button>
+  <span class="r"><button class="themebtn" id="themebtn" aria-label="Trocar tema"><i></i><span>grafite</span></button><span class="st"><i></i>buscando vaga</span><span class="clock" id="clock"></span></span>
+</div>
+
+<div class="icons">
+  <button data-open="projetos"><span class="ic">📁</span>projetos</button>
+  <button data-open="cv"><span class="ic">📄</span>curriculo.pdf</button>
+  <button data-open="contato"><span class="ic">✉️</span>contato</button>
+  <button data-open="eu"><span class="ic">🖼️</span>eu.jpg</button>
+</div>
+<div class="note">lembrete: me contratar 🙂</div>
+
+<div id="desk"></div>
+
+<!-- window templates -->
+<template id="t-readme">
+  <div class="readme">
+    <aside>
+      <div class="grp"><h4>vinicius-virtuoso</h4>
+        <button class="file act">📄 README.md</button><button class="file" data-open="projetos">📁 projetos/</button><button class="file" data-open="sobre">📄 sobre.md</button><button class="file" data-open="cv">📄 curriculo.pdf</button></div>
+      <div class="grp"><h4>links</h4><a class="file" href="#">↗ github</a><a class="file" href="#">↗ linkedin</a><button class="file" data-open="contato">✉ e-mail</button></div>
+    </aside>
+    <main>
+      <div class="crumb">vinicius-virtuoso / README.md</div>
+      <h1><img src="https://sa-east-1.graphassets.com/ATUBMARFtTzK1Fbgnv3Gkz/resize=width:500/8xt6dXzQPOOTxhtCqdta" alt="">Vinicius Virtuoso</h1>
+      <div class="typed"></div>
+      <div class="badges"><span><i>local</i><b>Florianópolis</b></span><span><i>status</i><b>buscando vaga</b></span><span><i>desde</i><b>2021</b></span><span><i>stack</i><b>React · Next · TS</b></span></div>
+      <div class="actions"><a class="btn p" href="#">baixar currículo</a><a class="btn" href="#">github</a><a class="btn" href="#">linkedin</a></div>
+      <h2>Projetos</h2>
+      <table>
+        <tr data-proj="0"><td>Site.set</td><td class="t">Landing + blog em Markdown</td><td class="t">Next.js · Velite</td><td class="l">abrir <span>→</span></td></tr>
+        <tr data-proj="1"><td>MyToDoS</td><td class="t">Gestão de tarefas fullstack</td><td class="t">React · Node</td><td class="l">abrir <span>→</span></td></tr>
+        <tr data-proj="2"><td>Página de produto</td><td class="t">Galeria e carrinho</td><td class="t">React · TS</td><td class="l">abrir <span>→</span></td></tr>
+        <tr data-proj="3"><td>Comentários</td><td class="t">CRUD de comentários</td><td class="t">React · Redux</td><td class="l">abrir <span>→</span></td></tr>
+      </table>
+      <button class="cmd"><b>$</b> npx contratar vinicius-virtuoso<kbd>copiar e-mail</kbd></button>
+    </main>
+  </div>
+</template>
+
+<script>
+const IMG = (id, w = 700) => `https://sa-east-1.graphassets.com/ATUBMARFtTzK1Fbgnv3Gkz/resize=width:${w}/${id}`;
+const PROJ = [
+  { slug: "site-set", t: "Site.set", img: "cmj3ophbj0guc07iyq6hwxt4c", d: "Uma landing page com uma área de blog. Os posts são arquivos Markdown transformados em páginas estáticas no build.", s: ["Next.js", "TypeScript", "Tailwind", "Velite"] },
+  { slug: "mytodos", t: "MyToDoS", img: "r0CNlG8YSl6nuvnVtxcI", d: "Um projeto fullstack simples para gestão de tarefas.", s: ["React", "Node.js", "Express"] },
+  { slug: "produto", t: "Página de produto", img: "Xnc98ML2SFayy1Ezj5WZ", d: "Simula a página de produto de um e-commerce.", s: ["React", "TypeScript"] },
+  { slug: "comentarios", t: "Comentários interativos", img: "v41IXEtSPGDzXS8ZILDw", d: "Comentar e responder comentários, com um CRUD simples no front-end.", s: ["React", "Redux"] },
+];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const desk = document.getElementById("desk");
+const wins = {};
+let z = 10;
+
+function makeWin(id, title, html, box, cls = "") {
+  if (wins[id]) { focusWin(wins[id]); wins[id].animate([{ transform: "scale(1.02)" }, { transform: "none" }], { duration: 250, easing: "cubic-bezier(.34,1.36,.64,1)" }); return wins[id]; }
+  const w = document.createElement("div");
+  w.className = "win " + cls;
+  Object.assign(w.style, { left: box[0] + "px", top: box[1] + "px", width: box[2] + "px", ...(box[3] ? { height: box[3] + "px" } : {}) });
+  w.innerHTML = `<div class="tb"><span class="dots"><button aria-label="Fechar">×</button><button aria-label="Minimizar">–</button><button aria-label="Maximizar">+</button></span><span class="title">${title}</span></div><div class="content">${html}</div>`;
+  desk.appendChild(w); wins[id] = w; focusWin(w);
+  requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("open")));
+  w.addEventListener("pointerdown", () => focusWin(w));
+  w.querySelector(".dots button").addEventListener("click", e => { e.stopPropagation(); closeWin(id); });
+  drag(w); wire(w);
+  return w;
+}
+function focusWin(w) { w.style.zIndex = ++z; }
+function closeWin(id) { const w = wins[id]; if (!w || id === "readme") return; w.classList.add("closing"); setTimeout(() => { w.remove(); delete wins[id]; }, 150); }
+function drag(w) {
+  const tb = w.querySelector(".tb");
+  tb.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    focusWin(w); w.classList.add("drag"); tb.setPointerCapture(e.pointerId);
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    const move = ev => { w.style.left = Math.min(innerWidth - 80, Math.max(-w.offsetWidth + 80, ev.clientX - sx)) + "px"; w.style.top = Math.min(innerHeight - 40, Math.max(32, ev.clientY - sy)) + "px"; };
+    tb.addEventListener("pointermove", move);
+    tb.addEventListener("pointerup", () => { tb.removeEventListener("pointermove", move); w.classList.remove("drag"); }, { once: true });
+  });
+}
+function wire(root) {
+  root.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); open(b.dataset.open); }));
+  root.querySelectorAll("[data-proj]").forEach(r => r.addEventListener("click", () => openProj(+r.dataset.proj)));
+  const cmd = root.querySelector(".cmd");
+  if (cmd) cmd.addEventListener("click", () => { const k = cmd.querySelector("kbd"); k.textContent = "copiado ✓"; setTimeout(() => k.textContent = "copiar e-mail", 1600); });
+}
+function openProj(i) {
+  const p = PROJ[i], W = Math.min(520, innerWidth - 80);
+  makeWin("p" + i, `projetos/${p.slug}/README.md`, `
+    <div class="hero"><img src="${IMG(p.img)}" alt="${p.t}"></div>
+    <div class="body"><h3>${p.t}</h3><p>${p.d}</p>
+      <h4>Stack</h4><div class="tags">${p.s.map(s => `<span>${s}</span>`).join("")}</div>
+      <div class="actions"><a class="btn p" href="#">ver online ↗</a><a class="btn" href="#">código no GitHub</a></div></div>`,
+    [Math.max(40, innerWidth - W - 130 - i * 26), 60 + i * 26, W], "proj");
+}
+function open(id) {
+  const cx = Math.max(24, (innerWidth - 820) / 2 - 60);
+  if (id === "readme") return makeWin("readme", "README.md", document.getElementById("t-readme").innerHTML, [cx, 54, 820, Math.min(600, innerHeight - 90)], "main");
+  if (id === "eu") return makeWin("eu", "eu.jpg", `<img src="${IMG("8xt6dXzQPOOTxhtCqdta", 500)}" alt="Vinicius">`, [innerWidth - 330, 120, 200], "photo");
+  if (id === "projetos") return makeWin("projetos", "projetos/", `<div style="padding:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px">${PROJ.map((p, i) => `<button data-p="${i}" style="text-align:left;font-size:12px"><img src="${IMG(p.img, 400)}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--tagline);border-radius:5px;display:block;margin-bottom:6px">📁 ${p.slug}</button>`).join("")}</div>`, [120, 110, 440], "dir");
+  if (id === "contato") return makeWin("contato", "contato.txt", `<div style="padding:20px;font-size:13px;line-height:1.7">Bora conversar!<br><br>✉ <a class="ul" href="#">vinicius@exemplo.dev</a><br>↗ <a class="ul" href="#">linkedin.com/in/vinicius-virtuoso</a><br>↗ <a class="ul" href="#">github.com/vinicius-virtuoso</a></div>`, [innerWidth - 560, 300, 360]);
+  if (id === "sobre") return makeWin("sobre", "sobre.md", `<div style="padding:20px 22px;font-size:13px;line-height:1.7;color:var(--text3)"><div style="font-family:Fraunces,serif;font-size:26px;color:var(--ink);margin-bottom:8px">Oi! 👋</div>Tenho 27 anos, sou de Florianópolis–SC e estudo Análise e Desenvolvimento de Sistemas. Programo desde 2021, construindo projetos pessoais e de cursos para colocar em prática o que aprendo. Busco minha primeira oportunidade para crescer num time.</div>`, [80, 160, 420]);
+  if (id === "cv") return makeWin("cv", "curriculo.pdf", `<div style="padding:22px;font-size:13px;text-align:center"><div style="font-size:44px">📄</div><p style="margin:8px 0 14px;color:#7a7262">Curriculo Vinicius Virtuoso.pdf</p><a class="btn p" href="#">baixar PDF</a></div>`, [innerWidth - 470, 180, 280]);
+}
+// folder window opens projects
+desk.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) openProj(+b.dataset.p); });
+document.querySelectorAll(".menubar [data-open], .icons [data-open]").forEach(b => b.addEventListener("click", () => open(b.dataset.open)));
+
+// boot: background windows first, README on top, then type the intro
+setTimeout(() => makeWin("s0", "site-set.png", `<img src="${IMG(PROJ[0].img)}" alt="">`, [innerWidth - 470, 70, 330], "shot"), 0);
+setTimeout(() => makeWin("s2", "e-commerce.png", `<img src="${IMG(PROJ[2].img)}" alt="">`, [40, innerHeight - 300, 300], "shot"), 120);
+setTimeout(() => { open("readme"); typeIt(); }, 260);
+
+function typeIt() {
+  const el = wins.readme.querySelector(".typed"), txt = "Dev front-end. Faço interfaces rápidas e acessíveis com React e Next.js.";
+  if (reduce) { el.textContent = txt; el.classList.add("done"); return; }
+  let i = 0; setTimeout(() => { const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(t); el.classList.add("done"); } }, 26); }, 450);
+}
+const THEMES = ["grafite", "noite", "claro"], tb = document.getElementById("themebtn");
+tb.addEventListener("click", () => { const cur = document.documentElement.dataset.theme || "claro"; const next = THEMES[(THEMES.indexOf(cur) + 1) % 3];
+  if (next === "claro") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next; tb.querySelector("span").textContent = next; });
+const clock = document.getElementById("clock");
+const tick = () => clock.textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>
