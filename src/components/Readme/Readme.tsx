@@ -82,7 +82,7 @@ export function Readme({ personal, projects, onOpen, onOpenProject }: Props) {
           <a className={btn.btn} href={socials.linkedIn} target="_blank" rel="noopener">linkedin</a>
         </div>
 
-        <h2 className={styles.h2}>Projetos</h2>
+        <h2 className={styles.h2} id={onOpen ? undefined : "projetos"}>Projetos</h2>
         <ProjectTable projects={projects} onOpenProject={onOpenProject} />
         <CopyEmail email={email} />
 

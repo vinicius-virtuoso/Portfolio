@@ -1,0 +1,6 @@
+.mobile { display: none; }
+
+@media (max-width: 899px) {
+  .desktop { display: none; }
+  .mobile { display: block; min-height: 100vh; background: var(--paper); }
+}
