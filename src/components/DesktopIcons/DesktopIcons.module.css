@@ -1,5 +1,0 @@
-.icons { position: absolute; right: 22px; top: 56px; display: grid; gap: 10px; justify-items: center; font-size: 11px; z-index: 1; }
-.icon { display: grid; justify-items: center; gap: 5px; padding: 8px 6px; border-radius: 6px; width: 88px; color: var(--ink); transition: background-color 0.15s; }
-.icon:hover { background: rgba(255, 255, 255, 0.06); }
-.ic { width: 42px; height: 42px; border-radius: 9px; background: var(--paper); border: 1px solid var(--edge); display: grid; place-items: center; box-shadow: 0 2px 0 var(--edge); transition: transform 0.2s var(--ease-bounce); }
-.icon:hover .ic { transform: translateY(-3px); }
