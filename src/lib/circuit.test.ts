@@ -9,12 +9,10 @@ test("trilha horizontal reta quando as alturas são iguais", () => {
   assert.equal(tracePoints({ x: 0, y: 5 }, { x: 10, y: 5 }).length, 2);
 });
 
-test("trilhas nos dois eixos só têm segmentos ortogonais e terminam no destino", () => {
-  for (const axis of ["h", "v"] as const) {
-    const pts = tracePoints({ x: 0, y: 0 }, { x: 40, y: 30 }, axis);
-    assert.ok(ortogonal(pts));
-    assert.deepEqual(pts[pts.length - 1], { x: 40, y: 30 });
-  }
+test("trilha só tem segmentos ortogonais e termina no destino", () => {
+  const pts = tracePoints({ x: 0, y: 0 }, { x: 40, y: 30 });
+  assert.ok(ortogonal(pts));
+  assert.deepEqual(pts[pts.length - 1], { x: 40, y: 30 });
 });
 
 test("pathD gera M e L", () => {

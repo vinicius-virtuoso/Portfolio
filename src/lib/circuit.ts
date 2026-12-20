@@ -1,15 +1,10 @@
 export type Point = { x: number; y: number };
 
-// Caminho ortogonal de `from` até `to`. "h" sai na horizontal, "v" sai na vertical.
-export function tracePoints(from: Point, to: Point, axis: "h" | "v" = "h"): Point[] {
-  if (axis === "h") {
-    if (from.y === to.y) return [from, to];
-    const mx = from.x + (to.x - from.x) / 2;
-    return [from, { x: mx, y: from.y }, { x: mx, y: to.y }, to];
-  }
-  if (from.x === to.x) return [from, to];
-  const my = from.y + (to.y - from.y) / 2;
-  return [from, { x: from.x, y: my }, { x: to.x, y: my }, to];
+// Caminho ortogonal (só segmentos horizontais e verticais) de `from` até `to`, saindo na horizontal.
+export function tracePoints(from: Point, to: Point): Point[] {
+  if (from.y === to.y) return [from, to];
+  const mx = from.x + (to.x - from.x) / 2;
+  return [from, { x: mx, y: from.y }, { x: mx, y: to.y }, to];
 }
 
 export function pathD(points: Point[]): string {
