@@ -1,0 +1,27 @@
+---
+titulo: "Synapse"
+resumo: "Plataforma multi-tenant de gerenciamento de projetos, em construção, começando pelo serviço de identidade."
+stack: [NestJS, Drizzle ORM, PostgreSQL, Redis, BullMQ, Docker, TypeScript]
+ordem: 4
+destaque: false
+status: em-construcao
+---
+
+## O que existe hoje
+
+Monorepo com o `identity-service`: cadastro, verificação de e-mail e login com sessões. Os demais serviços entram aos poucos.
+
+## Decisões técnicas
+
+- **Outbox transacional.** O cadastro grava usuário, credenciais, token e o evento cifrado na mesma transação; um publicador e um worker BullMQ enviam o código por SMTP.
+- **Token de verificação de uso único**, e reenvio que não revela se a conta existe.
+- **Limites compartilhados no Redis** nas rotas de cadastro e verificação.
+- Sessões com cookies seguros e proteção contra CSRF.
+
+## Como é desenvolvido
+
+Cada mudança entra por pull request, com CI que roda typecheck, testes e testes de integração contra PostgreSQL, Redis e SMTP reais.
+
+## Observação
+
+O código ainda é privado e o projeto está em andamento.
