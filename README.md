@@ -1,7 +1,7 @@
 # Portfólio do Vinicius Virtuoso
 
 Site pessoal de um desenvolvedor Full Stack Júnior: apresentação, projetos com estudo de caso e contato.
-Ao vivo em [viniciusvirtuoso.vercel.app](https://viniciusvirtuoso.vercel.app).
+Ao vivo em [viniciusvirtuoso.com](https://viniciusvirtuoso.com).
 
 ## Stack
 
