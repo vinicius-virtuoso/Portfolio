@@ -1,0 +1,38 @@
+---
+titulo: "Lumen"
+resumo: "Portal onde administradores e gestores decidem quem vê cada relatório e acompanham as atualizações dos dados."
+stack: [Next.js 16, NestJS 11, PostgreSQL 16, TypeScript, Tailwind v4, Docker]
+ordem: 1
+destaque: true
+status: no-ar
+demo: https://lumen-web-lilac.vercel.app
+codigo: https://github.com/vinicius-virtuoso/Lumen
+---
+
+## O problema
+
+Relatórios espalhados em vários lugares, sem controle claro de quem pode abrir o quê e sem saber se os dados estão atualizados. Lumen é o portal que centraliza isso: cadastra relatórios, define o acesso e mostra o histórico das atualizações.
+
+## O que ele faz
+
+- Três papéis: administrador, gestor e usuário.
+- Permissão por grupo e individual. Quem tem acesso direto **ou** por algum grupo vê o relatório.
+- Agendamento flexível de atualizações, "atualizar agora" e histórico de execuções.
+- Auditoria de mudanças (quem, quando, o quê), legível mesmo depois de o item ser renomeado ou excluído.
+
+## Decisões técnicas
+
+- **Next.js como BFF.** O navegador nunca fala com a API: o servidor do Next guarda os tokens em cookies `httpOnly` e repassa as chamadas. Sem CORS e sem token no JavaScript do cliente.
+- **Sessão com renovação rotativa.** Token de acesso de 15 minutos e token de renovação que gira a cada uso. Reusar um token já girado é tratado como roubo e revoga a sessão inteira.
+- **Um único lugar decide o acesso.** Um serviço monta a condição SQL de "quem vê o quê" e a reutiliza na listagem, no detalhe e na visualização.
+- **Relatório sem permissão responde igual a relatório inexistente** (404), para não dar pista a quem tenta adivinhar.
+- **Provedor plugável.** A origem do conteúdo dos relatórios fica atrás de uma interface; a demonstração usa dados sintéticos.
+- Senhas com Argon2id, limite de tentativas por IP e segredos só por variável de ambiente.
+
+## O que ele prova
+
+Monorepo (pnpm + Turborepo) com esquemas compartilhados entre API e front, testes de integração contra PostgreSQL real e um CI que roda build, typecheck, lint, testes unitários e de integração e ainda sobe a API compilada.
+
+## Limites
+
+O conector com o Power BI está implementado, mas **nunca foi validado** contra um ambiente real, por isso vem desligado. A demonstração pública usa dados inventados.

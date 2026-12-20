@@ -1,0 +1,33 @@
+---
+titulo: "Portal de relatórios Power BI"
+resumo: "Sistema interno em produção que centraliza o acesso a relatórios Power BI Embedded, com permissões e governança."
+stack: [NestJS, Next.js, PostgreSQL, Redis, Docker, Power BI REST API, Azure AD]
+ordem: 3
+destaque: true
+status: interno
+---
+
+## O problema
+
+Os relatórios de Power BI da empresa dependiam de uma solução anterior com pouca governança: acesso difícil de controlar e sem acompanhamento das atualizações.
+
+## O que ele faz
+
+- Entrada com a conta corporativa (Microsoft Entra ID, OAuth) e perfis de administrador e usuário.
+- Permissões individuais por relatório e gerenciamento de usuários.
+- Sincronização dos relatórios com a API REST do Power BI.
+- Acompanhamento de atualizações dos dados, com agendamento e rotinas periódicas de governança.
+
+## Decisões técnicas
+
+- **Licenciamento de verdade.** Avaliei os limites de embed tokens e as opções PPU, Fabric F2 e Azure Power BI Embedded A1, comparando custo e horário de uso.
+- **Serviços separados.** A versão 2 roda com containers distintos para web, worker, PostgreSQL 16 e Redis 7, atrás de Nginx.
+- **Operação com cuidado.** Numa indisponibilidade, investiguei rede, persistência e reinício dos serviços priorizando preservar os dados: backup antes de qualquer recuperação e nada de recriar volumes às cegas.
+
+## O que ele prova
+
+Experiência de ponta a ponta com um sistema usado no dia a dia: integração com API de terceiros, autenticação corporativa, filas e workers, e o lado de operar o que se constrói.
+
+## Observação
+
+Sistema interno: o código e as telas não são públicos, por confidencialidade.

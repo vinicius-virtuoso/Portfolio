@@ -1,0 +1,38 @@
+---
+titulo: "Stackmap"
+resumo: "Perfil técnico público: cada tecnologia vira um chip com nível e anos de experiência, num endereço só seu."
+stack: [Next.js 16, NestJS, Drizzle ORM, PostgreSQL, Tailwind v4, shadcn/ui, Docker]
+ordem: 2
+destaque: true
+status: no-ar
+demo: https://stackmap-rouge.vercel.app
+codigo: https://github.com/vinicius-virtuoso/stackmap
+---
+
+## O problema
+
+Quem desenvolve costuma ter a stack espalhada em currículo, LinkedIn e README. O Stackmap reúne isso num perfil público, em `/u/seu-nome`.
+
+## O que ele faz
+
+- Cadastro e login com sessão por cookies `httpOnly`.
+- Catálogo de 54 tecnologias em categorias, com nível e anos de experiência.
+- Painel para editar o perfil, reordenar tecnologias e enviar a foto.
+- Foto recortada em quadrado (256×256, WebP) com os metadados EXIF removidos.
+- Documentação da API em `/docs`.
+
+## Decisões técnicas
+
+- **Reescrito do zero.** Começou como projeto de curso em React (CRA) e virou front-end e API separados, com autenticação própria.
+- **A API só aceita o servidor do Next.** Quando pública, exige um cabeçalho secreto que só o BFF conhece.
+- **Contrato compartilhado.** Esquemas `zod` no pacote `shared`, usados pelos dois lados, evitam que o contrato divirja.
+- Senhas com Argon2, refresh token rotativo, limite de requisições global e mais baixo nas rotas de autenticação, `helmet` e validação de toda entrada.
+- A foto fica no PostgreSQL, então o deploy não depende de disco persistente.
+
+## O que ele prova
+
+Testes unitários e de integração com banco real, e um CI que roda typecheck, lint, testes e build a cada pull request. Deploy em três camadas gratuitas: Vercel, Render e Neon.
+
+## Limites
+
+Na hospedagem gratuita a API dorme depois de alguns minutos parada, então o primeiro acesso pode demorar.

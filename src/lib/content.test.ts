@@ -1,68 +1,46 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { summarize, emailFromMailto, getProject, getProjectSlugs, getHome } from "./content.ts";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { getProjetos, getProjeto } from "./content.ts";
 
-delete process.env.NEXT_PUBLIC_GRAPH_API_URL;
+function pasta(arquivos: Record<string, string>): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "proj-"));
+  for (const [nome, conteudo] of Object.entries(arquivos)) fs.writeFileSync(path.join(dir, nome), conteudo);
+  return dir;
+}
 
-test("summarize cuts a long first sentence at a word boundary", () => {
-  assert.equal(summarize("Um projeto fullstack simples para gestão de tarefas."), "Um projeto fullstack simples para gestão…");
+const fm = (ordem: number, extra = "") =>
+  `---\ntitulo: P${ordem}\nresumo: Resumo\nstack: [TypeScript]\nordem: ${ordem}\nstatus: no-ar\n${extra}---\ncorpo\n`;
+
+test("ordena por ordem e deriva o slug do nome do arquivo", () => {
+  const dir = pasta({ "b.mdx": fm(2), "a.mdx": fm(1) });
+  assert.deepEqual(getProjetos(dir).map((p) => p.slug), ["a", "b"]);
 });
 
-test("summarize keeps a short sentence and drops the period", () => {
-  assert.equal(summarize("Galeria e carrinho."), "Galeria e carrinho");
+test("campo obrigatório faltando derruba com o nome do arquivo e do campo", () => {
+  const dir = pasta({ "x.mdx": "---\ntitulo: X\n---\n" });
+  assert.throws(() => getProjetos(dir), /x\.mdx.*resumo/);
 });
 
-test("summarize uses only the first sentence", () => {
-  assert.equal(summarize("Primeira frase. Segunda frase longa."), "Primeira frase");
+test("link inválido é recusado", () => {
+  const dir = pasta({ "x.mdx": fm(1, "demo: nao-e-url\n") });
+  assert.throws(() => getProjetos(dir), /demo/);
 });
 
-test("summarize of empty text is empty", () => {
-  assert.equal(summarize(""), "");
+test("demo e código são opcionais", () => {
+  const [p] = getProjetos(pasta({ "x.mdx": fm(1) }));
+  assert.equal(p.demo, undefined);
+  assert.equal(p.codigo, undefined);
 });
 
-test("emailFromMailto strips the mailto prefix", () => {
-  assert.equal(emailFromMailto("mailto:a@b.dev"), "a@b.dev");
+test("slug inexistente devolve undefined", () => {
+  assert.equal(getProjeto("nao-existe", pasta({ "a.mdx": fm(1) })), undefined);
 });
 
-test("emailFromMailto keeps a bare address", () => {
-  assert.equal(emailFromMailto("a@b.dev"), "a@b.dev");
-});
-
-test("emailFromMailto of missing value is empty", () => {
-  assert.equal(emailFromMailto(undefined), "");
-});
-
-test("without the env var, an unknown slug resolves to null", async () => {
-  assert.equal(await getProject("nao-existe"), null);
-});
-
-test("without the env var, slugs come from the fixtures", async () => {
-  const slugs = await getProjectSlugs();
-  assert.ok(slugs.length >= 5);
-  assert.ok(slugs.includes("siteset"));
-});
-
-test("home features at most four projects and has details for every project", async () => {
-  const home = await getHome();
-  assert.ok(home.featured.length <= 4);
-  assert.equal(home.details.length, home.projects.length);
-});
-
-test("a 429 from Hygraph is retried instead of failing the build", async () => {
-  const realFetch = globalThis.fetch;
-  let calls = 0;
-  globalThis.fetch = (async () => {
-    calls += 1;
-    if (calls === 1) return new Response("", { status: 429, headers: { "Retry-After": "0" } });
-    return Response.json({ data: { modelProjects: [{ slug: "x", title: "X" }] } });
-  }) as typeof fetch;
-  process.env.NEXT_PUBLIC_GRAPH_API_URL = "https://hygraph.test";
-  try {
-    const p = await getProject("x");
-    assert.equal(p?.slug, "x");
-    assert.equal(calls, 2);
-  } finally {
-    globalThis.fetch = realFetch;
-    delete process.env.NEXT_PUBLIC_GRAPH_API_URL;
-  }
+test("todos os projetos reais do repositório são válidos", () => {
+  const projetos = getProjetos();
+  assert.ok(projetos.length >= 3);
+  assert.ok(projetos.some((p) => p.destaque));
 });
