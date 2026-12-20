@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://viniciusvirtuoso.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://viniciusvirtuoso.com";
 export const CONTATO_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export const LINKS = {
