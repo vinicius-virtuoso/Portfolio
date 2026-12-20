@@ -3,7 +3,7 @@ import CopiarEmail from "./CopiarEmail";
 
 export default function Contato() {
   return (
-    <section id="contato" aria-labelledby="contato-titulo" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+    <section id="contato" aria-labelledby="contato-titulo" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-20 md:px-8">
       <p className="font-mono text-sm text-accent">{"// contato"}</p>
       <h2 id="contato-titulo" className="mt-2 max-w-xl font-mono text-2xl text-balance md:text-4xl">Vamos conversar sobre a próxima vaga?</h2>
       <div className="mt-8 flex flex-wrap gap-3">

@@ -4,7 +4,7 @@ import ProjetoCard from "./ProjetoCard";
 export default function Projetos() {
   const projetos = getProjetos();
   return (
-    <section id="projetos" aria-labelledby="projetos-titulo" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+    <section id="projetos" aria-labelledby="projetos-titulo" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-16 md:px-8">
       <p className="font-mono text-sm text-accent">{"// projetos"}</p>
       <h2 id="projetos-titulo" className="mt-2 font-mono text-2xl md:text-3xl">Trabalhos que dá para abrir</h2>
       <p className="mt-3 max-w-2xl text-muted">Cada um tem estudo de caso: o problema, as decisões técnicas e o que ele prova.</p>

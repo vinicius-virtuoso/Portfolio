@@ -1,6 +1,6 @@
 export default function Sobre() {
   return (
-    <section id="sobre" aria-labelledby="sobre-titulo" className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[1fr_1.4fr] md:px-8">
+    <section id="sobre" aria-labelledby="sobre-titulo" className="scroll-mt-20 mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[1fr_1.4fr] md:px-8">
       <div>
         <p className="font-mono text-sm text-accent">{"// sobre"}</p>
         <h2 id="sobre-titulo" className="mt-2 font-mono text-2xl md:text-3xl">Olá, eu sou o Vinicius</h2>
