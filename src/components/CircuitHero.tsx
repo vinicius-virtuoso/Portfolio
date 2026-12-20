@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import { LazyMotion, m, useReducedMotion } from "motion/react";
 import { TECNOLOGIAS } from "@/lib/site";
 import { pathD, pulseKeyframes, tracePoints, type Point } from "@/lib/circuit";
 
@@ -27,7 +27,7 @@ function nosDesktop(): No[] {
 }
 
 // Mobile: nó central no topo, uma espinha vertical e ramais curtos para cada lado.
-const MOB = { w: 320, h: 400, centro: { x: 160, y: 40, w: 124, h: 42 } };
+const MOB = { w: 320, h: 360, centro: { x: 160, y: 40, w: 124, h: 42 } };
 function nosMobile(): No[] {
   const ys = [140, 230, 320];
   const nos: No[] = [];
@@ -106,7 +106,7 @@ function Circuito({ nos, dim, centro, className }: { nos: No[]; dim: { w: number
 
 export default function CircuitHero() {
   return (
-    <LazyMotion features={domAnimation}>
+    <LazyMotion features={() => import("./motionFeatures").then((mod) => mod.default)}>
       <Circuito nos={nosMobile()} dim={MOB} centro={MOB.centro} className="mx-auto w-full max-w-sm md:hidden" />
       <Circuito nos={nosDesktop()} dim={DESK} centro={DESK.centro} className="hidden w-full md:block" />
     </LazyMotion>
