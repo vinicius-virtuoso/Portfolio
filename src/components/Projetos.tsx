@@ -1,8 +1,9 @@
-import { getProjetos } from "@/lib/content";
+import Link from "next/link";
+import { getListados } from "@/lib/content";
 import ProjetoCard from "./ProjetoCard";
 
 export default function Projetos() {
-  const projetos = getProjetos();
+  const projetos = getListados().filter((p) => p.destaque);
   return (
     <section id="projetos" aria-labelledby="projetos-titulo" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-16 md:px-8">
       <p className="font-mono text-sm text-accent">{"// projetos"}</p>
@@ -11,6 +12,7 @@ export default function Projetos() {
       <ul className="mt-8 grid gap-4 md:grid-cols-2 [&>li]:relative">
         {projetos.map((p) => <ProjetoCard key={p.slug} p={p} />)}
       </ul>
+      <Link href="/projetos" className="mt-8 inline-block font-mono text-sm text-accent hover:underline">ver todos os projetos →</Link>
     </section>
   );
 }
