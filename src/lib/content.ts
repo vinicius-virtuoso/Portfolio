@@ -9,6 +9,8 @@ export const projetoSchema = z.object({
   stack: z.array(z.string().min(1)).min(1),
   ordem: z.number().int(),
   destaque: z.boolean().default(false),
+  /** false tira da home e de /projetos; a página do projeto continua no ar. */
+  listado: z.boolean().default(true),
   status: z.enum(["no-ar", "interno", "em-construcao"]),
   demo: z.url().optional(),
   codigo: z.url().optional(),
@@ -36,6 +38,10 @@ export function getProjetos(dir: string = DEFAULT_DIR): Projeto[] {
     return { ...resultado.data, slug: arquivo.replace(/\.mdx$/, ""), corpo: content };
   });
   return projetos.sort((a, b) => a.ordem - b.ordem);
+}
+
+export function getListados(dir?: string): Projeto[] {
+  return getProjetos(dir).filter((p) => p.listado);
 }
 
 export function getProjeto(slug: string, dir?: string): Projeto | undefined {
