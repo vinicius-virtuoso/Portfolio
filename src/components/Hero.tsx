@@ -1,8 +1,10 @@
 import CircuitHero from "./CircuitHero";
+import { getListados } from "@/lib/content";
 import { LINKS, TECNOLOGIAS } from "@/lib/site";
 
 export default function Hero() {
   const techs = [...TECNOLOGIAS.esquerda, ...TECNOLOGIAS.direita];
+  const noAr = getListados().filter((p) => p.status === "no-ar").length;
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-[1.05fr_1fr] md:px-8 md:pb-24 md:pt-20">
       <div>
@@ -16,7 +18,7 @@ export default function Hero() {
           <a href={LINKS.cv} download className="rounded border border-line px-5 py-3 font-mono text-sm transition-colors hover:border-accent hover:text-accent">baixar currículo</a>
         </div>
         <dl className="mt-10 flex gap-10">
-          <div><dt className="sr-only">Projetos públicos no ar</dt><dd className="font-mono"><span className="text-4xl">2</span><span className="ml-2 text-xs uppercase tracking-wide text-muted">projetos públicos no ar</span></dd></div>
+          <div><dt className="sr-only">Projetos públicos no ar</dt><dd className="font-mono"><span className="text-4xl">{noAr}</span><span className="ml-2 text-xs uppercase tracking-wide text-muted">projetos públicos no ar</span></dd></div>
           <div><dt className="sr-only">Sistemas internos em produção</dt><dd className="font-mono"><span className="text-4xl">1</span><span className="ml-2 text-xs uppercase tracking-wide text-muted">sistema em produção</span></dd></div>
         </dl>
       </div>
