@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { getProjetos, getProjeto } from "./content.ts";
+import { getProjetos, getProjeto, getListados } from "./content.ts";
 
 function pasta(arquivos: Record<string, string>): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "proj-"));
@@ -43,4 +43,14 @@ test("todos os projetos reais do repositório são válidos", () => {
   const projetos = getProjetos();
   assert.ok(projetos.length >= 3);
   assert.ok(projetos.some((p) => p.destaque));
+});
+
+test("projeto entra na lista por padrão e pode ser deixado de fora", () => {
+  const dir = pasta({ "a.mdx": fm(1), "b.mdx": fm(2, "listado: false\n") });
+  assert.deepEqual(getListados(dir).map((p) => p.slug), ["a"]);
+  assert.ok(getProjeto("b", dir), "a página direta continua existindo");
+});
+
+test("a lista pública tem Lumen, Tombo, Stackmap e o portal, sem o Synapse", () => {
+  assert.deepEqual(getListados().map((p) => p.slug), ["lumen", "tombo", "stackmap", "portal-bi"]);
 });
