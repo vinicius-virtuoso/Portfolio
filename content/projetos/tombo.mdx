@@ -1,0 +1,37 @@
+---
+titulo: "Tombo"
+resumo: "Biblioteca escolar com fila de reserva: app de aluno e bibliotecária, API e documentação própria que executa chamadas reais."
+stack: [NestJS 11, Next.js 16, PostgreSQL 16, Drizzle ORM, Redis, BullMQ, TypeScript, Playwright]
+ordem: 2
+destaque: true
+status: no-ar
+demo: https://tombo.viniciusvirtuoso.com
+codigo: https://github.com/vinicius-virtuoso/tombo
+---
+
+## O problema
+
+A primeira versão, uma API de biblioteca de 2023, tinha falhas reais: dois pedidos podiam levar o último exemplar, a devolução apagava o histórico e os avisos se repetiam. O Tombo é a reescrita que resolve isso e ganha um produto em volta.
+
+## O que ele faz
+
+- O aluno busca, pede o livro ou entra na fila e acompanha os prazos.
+- A biblioteca confirma retiradas e devoluções no balcão e cuida do acervo.
+- Quando um exemplar volta, ele já fica separado para o primeiro da fila.
+- A [documentação](https://docs.tombo.viniciusvirtuoso.com) executa as rotas e simula 10 alunos disputando 1 exemplar.
+
+## Decisões técnicas
+
+- **Bloqueio por livro.** Pedir, retirar, devolver e expirar rodam numa transação com `SELECT ... FOR UPDATE`. Índices únicos parciais são a segunda barreira.
+- **O banco é a verdade.** Um job do BullMQ expira reservas, promove a fila e envia a outbox de e-mail. Se o Redis perder tudo, o agendamento é recriado.
+- **Sessão em cookie `httpOnly`.** O navegador fala só com o Next.js, e o token de renovação é trocado a cada uso.
+- **Limite de requisições atrás de proxies.** Em produção, o limite contava o IP dos proxies da hospedagem; medi, corrigi a configuração e conferi que forjar o cabeçalho não burla.
+- **Identidade visual própria**, inspirada em um caderno escolar.
+
+## O que ele prova
+
+Testes de integração com PostgreSQL e Redis reais, incluindo concorrência, e fluxos completos no navegador com Playwright, tudo no CI. Publicado com Vercel, Render e Neon.
+
+## Limites
+
+É um projeto de portfólio: não há escolas usando. A demonstração reinicia de hora em hora, a API gratuita dorme quando fica parada e não há multas nem recuperação de senha.

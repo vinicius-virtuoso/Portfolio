@@ -33,7 +33,7 @@ export default async function ProjetoPage({ params }: { params: Promise<{ slug: 
     <>
       <Header />
       <main id="conteudo" className="mx-auto max-w-3xl px-5 py-14 md:px-8">
-        <Link href="/#projetos" className="font-mono text-sm text-muted hover:text-accent">← todos os projetos</Link>
+        <Link href="/projetos" className="font-mono text-sm text-muted hover:text-accent">← todos os projetos</Link>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <h1 className="font-mono text-3xl md:text-4xl">{p.titulo}</h1>
           <span className="rounded border border-line px-2 py-0.5 font-mono text-xs text-muted">{STATUS_LABEL[p.status]}</span>

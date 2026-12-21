@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LINKS } from "@/lib/site";
 
 const nav = [
-  { href: "/#projetos", label: "Projetos" },
+  { href: "/projetos", label: "Projetos" },
   { href: "/#sobre", label: "Sobre" },
   { href: "/#contato", label: "Contato" },
 ];

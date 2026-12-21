@@ -62,7 +62,8 @@ titulo: "Nome"
 resumo: "Uma frase, até 180 caracteres."
 stack: [Next.js 16, NestJS]
 ordem: 1                         # posição na lista
-destaque: true
+destaque: true                   # aparece também na home
+listado: true                    # false tira da home e de /projetos
 status: no-ar                    # no-ar | interno | em-construcao
 demo: https://...                # opcional
 codigo: https://github.com/...   # opcional
