@@ -10,7 +10,7 @@ import { LINKS, SITE_URL } from "@/lib/site";
 const perfil = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  mainEntity: { "@type": "Person", name: "Vinicius Virtuoso", url: SITE_URL, jobTitle: "Desenvolvedor Full Stack Júnior", sameAs: [LINKS.github, LINKS.linkedin] },
+  mainEntity: { "@type": "Person", name: "Vinicius Virtuoso", url: SITE_URL, jobTitle: "Desenvolvedor Full Stack | Backend", sameAs: [LINKS.github, LINKS.linkedin] },
 };
 
 export default function Home() {
