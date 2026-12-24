@@ -74,7 +74,7 @@ Antes, o Vinicius viu seis direções visuais (editorial claro, foto em destaque
 - Bolinha vermelha fecha (o README não fecha). Amarela e verde são decorativas, sem ação.
 - Abrir algo que já está aberto traz a janela para a frente com um pequeno "pulso", sem duplicar.
 - As janelas não podem sair inteiras da tela (pelo menos ~80px sempre visíveis) nem ficar sob a barra de menu.
-- Ao abrir um projeto, a URL muda para `/projects/<slug>` (sem recarregar). Com várias janelas de projeto abertas, a URL acompanha a que está na frente; cada abertura adiciona uma entrada no histórico, e fechar ou voltar no navegador remove uma. Fechando todas, volta para `/`. *(decisão do Claude)*
+- Ao abrir um projeto, a URL muda para `/projects/<slug>` (sem recarregar). Com várias janelas de projeto abertas, a URL acompanha a que está na frente; cada abertura adiciona uma entrada no histórico, e fechar ou voltar no navegador remove uma. Fechando todas, volta para `/`.
 - Posições não são salvas entre visitas.
 
 ### 5.2 Celular e telas estreitas (< 900px)
@@ -90,7 +90,7 @@ Antes, o Vinicius viu seis direções visuais (editorial claro, foto em destaque
 - `/projects/<slug>`: página do projeto em tela cheia, com o mesmo conteúdo da janela de projeto, link "← todos os projetos", título e meta tags próprios. Essa é a versão que o Google vê. No desktop, quem chega por link direto vê a página, não a área de trabalho.
 - `/projects`: a lista completa de projetos no estilo README (a tabela).
 - Links antigos `/hero`, `/about`, `/skills` redirecionam para `/` (correção do 404). O caminho antigo do currículo (com espaços) redireciona para o novo.
-- **Barra de menu fora da home** (em `/projects`, `/projects/<slug>` e 404): os itens são links para a home com `?abrir=<janela>` (`readme`, `projetos`, `sobre`, `contato`, `cv`). Na home, `?abrir=` abre essa janela ao carregar. Na própria home, o clique é interceptado e abre a janela sem recarregar. No celular, `?abrir=` rola até a seção correspondente do README. *(decisão do Claude)*
+- **Barra de menu fora da home** (em `/projects`, `/projects/<slug>` e 404): os itens são links para a home com `?abrir=<janela>` (`readme`, `projetos`, `sobre`, `contato`, `cv`). Na home, `?abrir=` abre essa janela ao carregar. Na própria home, o clique é interceptado e abre a janela sem recarregar. No celular, `?abrir=` rola até a seção correspondente do README.
 - Página 404 no estilo do sistema ("arquivo não encontrado"), com link para a home.
 
 ## 6. Visual
@@ -106,7 +106,7 @@ Antes, o Vinicius viu seis direções visuais (editorial claro, foto em destaque
 | line | `#36332e` | bordas internas |
 | edge | `#0a0908` | borda e "sombra sólida" das janelas |
 | ink | `#ece6d9` | texto principal |
-| muted / faint | `#a39b8a` / `#948c7c` | texto secundário (o `faint` do mockup, `#7d7667`, tinha contraste 3,7:1; foi clareado para 5:1 e passa no AA) *(decisão do Claude)* |
+| muted / faint | `#a39b8a` / `#948c7c` | texto secundário (o `faint` do mockup, `#7d7667`, tinha contraste 3,7:1; foi clareado para 5:1 e passa no AA) |
 | accent | `#7fd8a8` | botão principal, badges, links de ação (texto sobre ele: `#0d2419`) |
 | menubar | `#12110f` | barra de menu |
 | note | `#d9c46a` | post-it |
@@ -165,7 +165,7 @@ Continua no **Hygraph**, com as mesmas consultas e modelos de hoje (`modelPerson
 
 ## 10. Restrições e decisões técnicas
 
-- **Next.js, Pages Router, deploy na Vercel**, como hoje. Atualizar para a versão estável atual do Next (16) com React 19. Ela não obriga o App Router. Como o `next lint` saiu do Next 16, o script de lint passa a chamar o ESLint direto. *(decisão do Claude)*
+- **Next.js, Pages Router, deploy na Vercel**, como hoje. Atualizar para a versão estável atual do Next (16) com React 19. Ela não obriga o App Router. Como o `next lint` saiu do Next 16, o script de lint passa a chamar o ESLint direto.
 - **Estilos:** CSS Modules mais um arquivo global com os tokens. Remover o Stitches, que não é mais mantido.
 - **Dados:** `fetch` direto no endpoint GraphQL do Hygraph dentro de `getStaticProps`, com ISR (`revalidate` de 24h, como hoje). Remover Apollo e `graphql`.
 - **Remover dependências sem uso:** `@stitches/react`, `@apollo/client`, `graphql`, `framer-motion`, `swiper`, `keen-slider`, `react-loading-skeleton`, `file-saver`, `@types/file-saver`. Manter `phosphor-react` só se os ícones vierem dele.
