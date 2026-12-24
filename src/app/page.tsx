@@ -5,10 +5,18 @@ import Sobre from "@/components/Sobre";
 import Projetos from "@/components/Projetos";
 import Contato from "@/components/Contato";
 import Footer from "@/components/Footer";
+import { LINKS, SITE_URL } from "@/lib/site";
+
+const perfil = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { "@type": "Person", name: "Vinicius Virtuoso", url: SITE_URL, jobTitle: "Desenvolvedor Full Stack Júnior", sameAs: [LINKS.github, LINKS.linkedin] },
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(perfil) }} />
       <Header />
       <main id="conteudo">
         <Hero />
