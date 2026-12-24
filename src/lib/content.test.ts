@@ -39,6 +39,10 @@ test("slug inexistente devolve undefined", () => {
   assert.equal(getProjeto("nao-existe", pasta({ "a.mdx": fm(1) })), undefined);
 });
 
+test("toda tela citada existe em public/", () => {
+  for (const p of getProjetos()) for (const t of p.telas) assert.ok(fs.existsSync(path.join("public", t.src)), `${p.slug}: ${t.src}`);
+});
+
 test("todos os projetos reais do repositório são válidos", () => {
   const projetos = getProjetos();
   assert.ok(projetos.length >= 3);
@@ -51,6 +55,6 @@ test("projeto entra na lista por padrão e pode ser deixado de fora", () => {
   assert.ok(getProjeto("b", dir), "a página direta continua existindo");
 });
 
-test("a lista pública tem Lumen, Tombo, Stackmap e o portal, sem o Synapse", () => {
+test("a lista pública tem Lumen, Tombo, Stackmap e o portal", () => {
   assert.deepEqual(getListados().map((p) => p.slug), ["lumen", "tombo", "stackmap", "portal-bi"]);
 });

@@ -59,6 +59,7 @@ Cada projeto é um arquivo em `content/projetos/<slug>.mdx`, e o nome do arquivo
 ```yaml
 ---
 titulo: "Nome"
+subtitulo: "o que é"             # opcional, completa o título da aba
 resumo: "Uma frase, até 180 caracteres."
 stack: [Next.js 16, NestJS]
 ordem: 1                         # posição na lista
@@ -67,6 +68,8 @@ listado: true                    # false tira da home e de /projetos
 status: no-ar                    # no-ar | interno | em-construcao
 demo: https://...                # opcional
 codigo: https://github.com/...   # opcional
+telas:                           # opcional, imagens em public/
+  - { src: /projetos/nome/inicio.jpg, alt: "Página inicial", largura: 1024, altura: 768 }
 ---
 
 ## O problema

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getProjeto, getProjetos, STATUS_LABEL } from "@/lib/content";
+import { OG_BASE } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -15,7 +17,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProjeto((await params).slug);
   if (!p) return {};
-  return { title: p.titulo, description: p.resumo, alternates: { canonical: `/projetos/${p.slug}` }, openGraph: { title: p.titulo, description: p.resumo, type: "article" } };
+  const title = p.subtitulo ? `${p.titulo}: ${p.subtitulo}` : p.titulo;
+  const url = `/projetos/${p.slug}`;
+  return { title, description: p.resumo, alternates: { canonical: url }, openGraph: { ...OG_BASE, url, title, description: p.resumo, type: "article" } };
 }
 
 const mdx = {
@@ -44,6 +48,16 @@ export default async function ProjetoPage({ params }: { params: Promise<{ slug: 
           <div className="mt-6 flex flex-wrap gap-3">
             {p.demo && <a href={p.demo} className="rounded bg-accent px-5 py-3 font-mono text-sm font-medium text-accent-ink transition-opacity hover:opacity-90">ver demonstração ↗</a>}
             {p.codigo && <a href={p.codigo} className="rounded border border-line px-5 py-3 font-mono text-sm transition-colors hover:border-accent hover:text-accent">código no GitHub ↗</a>}
+          </div>
+        )}
+        {p.telas.length > 0 && (
+          <div className="mt-8 space-y-6">
+            {p.telas.map((t, i) => (
+              <figure key={t.src}>
+                <Image loading={i === 0 ? "eager" : "lazy"} src={t.src} alt={t.alt} width={t.largura} height={t.altura} sizes="(min-width: 768px) 704px, 100vw" className="h-auto w-full rounded-lg border border-line" />
+                <figcaption className="mt-2 text-sm text-muted">{t.alt}</figcaption>
+              </figure>
+            ))}
           </div>
         )}
         <article className="mt-6 border-t border-line pt-2">

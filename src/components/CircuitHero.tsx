@@ -27,9 +27,9 @@ function nosDesktop(): No[] {
 }
 
 // Mobile: nó central no topo, uma espinha vertical e ramais curtos para cada lado.
-const MOB = { w: 320, h: 360, centro: { x: 160, y: 40, w: 124, h: 42 } };
+const MOB = { w: 320, h: 240, centro: { x: 160, y: 24, w: 124, h: 42 } };
 function nosMobile(): No[] {
-  const ys = [140, 230, 320];
+  const ys = [90, 150, 210];
   const nos: No[] = [];
   const topo = { x: MOB.centro.x, y: MOB.centro.y + MOB.centro.h / 2 };
   TECNOLOGIAS.esquerda.forEach((label, i) => {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { SITE_URL } from "@/lib/site";
+import { OG_BASE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Vinicius Virtuoso | Desenvolvedor Full Stack Júnior", template: "%s | Vinicius Virtuoso" },
   description: descricao,
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Vinicius Virtuoso", title: "Vinicius Virtuoso | Desenvolvedor Full Stack Júnior", description: descricao },
+  openGraph: { ...OG_BASE, type: "website", url: "/", title: "Vinicius Virtuoso | Desenvolvedor Full Stack Júnior", description: descricao },
   alternates: { canonical: "/" },
 };
 

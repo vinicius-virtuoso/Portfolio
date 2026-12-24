@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjetoCard from "@/components/ProjetoCard";
 import { getListados } from "@/lib/content";
+import { OG_BASE } from "@/lib/site";
 
 const titulo = "Projetos";
 const descricao = "Todos os projetos de Vinicius Virtuoso, cada um com estudo de caso, decisões técnicas e, quando há, demonstração e código.";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: titulo,
   description: descricao,
   alternates: { canonical: "/projetos" },
-  openGraph: { title: titulo, description: descricao, type: "website" },
+  openGraph: { ...OG_BASE, url: "/projetos", title: titulo, description: descricao, type: "website" },
 };
 
 export default function ProjetosPage() {

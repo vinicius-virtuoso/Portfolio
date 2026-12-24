@@ -5,6 +5,9 @@ import { z } from "zod";
 
 export const projetoSchema = z.object({
   titulo: z.string().min(1),
+  /** completa o <title>: "Tombo: biblioteca escolar..." */
+  subtitulo: z.string().min(1).optional(),
+  telas: z.array(z.object({ src: z.string().startsWith("/"), alt: z.string().min(1), largura: z.number().int(), altura: z.number().int() })).default([]),
   resumo: z.string().min(1).max(180),
   stack: z.array(z.string().min(1)).min(1),
   ordem: z.number().int(),
