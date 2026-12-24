@@ -11,7 +11,7 @@ export function imagemOg(titulo: string, texto: string) {
           <div style={{ display: "flex", fontSize: 68, lineHeight: 1.15 }}>{titulo}</div>
           <div style={{ display: "flex", fontSize: 32, lineHeight: 1.4, color: "#9aa0a8" }}>{texto}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30 }}>Vinicius Virtuoso · Desenvolvedor Full Stack Júnior</div>
+        <div style={{ display: "flex", fontSize: 30 }}>Vinicius Virtuoso · Desenvolvedor Full Stack | Backend</div>
       </div>
     ),
     OG_SIZE,

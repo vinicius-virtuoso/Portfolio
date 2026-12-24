@@ -2,7 +2,7 @@
 
 # Vinicius Virtuoso
 
-**Portfólio de um desenvolvedor Full Stack Júnior.**
+**Portfólio de um desenvolvedor Full Stack | Backend.**
 
 Apresentação, projetos com estudo de caso e contato, num site estático feito à mão.
 

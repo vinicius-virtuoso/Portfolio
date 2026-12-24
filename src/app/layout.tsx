@@ -6,13 +6,13 @@ import "./globals.css";
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const descricao = "Desenvolvedor Full Stack Júnior: APIs, bancos de dados e interfaces em TypeScript, NestJS e Next.js. Veja projetos com estudo de caso, código e demonstração.";
+const descricao = "Desenvolvedor Full Stack | Backend: APIs, bancos de dados e interfaces em TypeScript, NestJS e Next.js. Veja projetos com estudo de caso, código e demonstração.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Vinicius Virtuoso | Desenvolvedor Full Stack Júnior", template: "%s | Vinicius Virtuoso" },
+  title: { default: "Vinicius Virtuoso · Desenvolvedor Full Stack | Backend", template: "%s | Vinicius Virtuoso" },
   description: descricao,
-  openGraph: { ...OG_BASE, type: "website", url: "/", title: "Vinicius Virtuoso | Desenvolvedor Full Stack Júnior", description: descricao },
+  openGraph: { ...OG_BASE, type: "website", url: "/", title: "Vinicius Virtuoso · Desenvolvedor Full Stack | Backend", description: descricao },
   alternates: { canonical: "/" },
 };
 
